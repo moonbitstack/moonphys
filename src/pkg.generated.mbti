@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonphys"
+
+import {
+  "moonbitstack/moonphys/p2d",
+  "moonbitstack/moonphys/p3d",
+  "moonbitstack/moonphys/spec",
+}
+
+// Values
+pub fn new_material(restitution? : Double, friction? : Double) -> @spec.Material
+
+pub fn world2d(gx? : Double, gy? : Double) -> @p2d.World2D
+
+pub fn world3d(gx? : Double, gy? : Double, gz? : Double) -> @p3d.World3D
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

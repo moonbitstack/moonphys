@@ -1,0 +1,5 @@
+import {
+  "moonbitstack/moonphys/spec",
+  "moonbitstack/moonphys/p2d",
+  "moonbitstack/moonphys/p3d",
+}

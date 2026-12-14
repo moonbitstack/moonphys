@@ -1,0 +1,46 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonphys/p3d"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonphys/spec",
+}
+
+// Values
+pub fn gjk_sphere_box(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Bool
+
+pub fn raycast_sphere(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Double?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Body3D {
+  mut x : Double
+  mut y : Double
+  mut z : Double
+  mut vx : Double
+  mut vy : Double
+  mut vz : Double
+  inv_mass : Double
+  shape : @spec.Shape3D
+  material : @spec.Material
+  kind : @spec.BodyKind
+}
+pub fn Body3D::dynamic(Double, Double, Double, Double, @spec.Shape3D, material? : @spec.Material) -> Self
+pub fn Body3D::static_body(Double, Double, Double, @spec.Shape3D, material? : @spec.Material) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct World3D {
+  gx : Double
+  gy : Double
+  gz : Double
+  bodies : Array[Body3D]
+}
+pub fn World3D::add_body(Self, Body3D) -> Int32
+pub fn World3D::new(gx? : Double, gy? : Double, gz? : Double) -> Self
+pub fn World3D::step(Self, Double) -> Unit
+
+// Type aliases
+
+// Traits

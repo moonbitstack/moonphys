@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonphys/laws"
+
+// Values
+pub fn law_aabb_ordered(Int32, Int32) -> Bool
+
+pub fn law_broadphase_overlap_sym(Int32, Int32, Int32, Int32) -> Bool
+
+pub fn law_momentum_conserved(Int32, Int32, Int32, Int32) -> Bool
+
+pub fn law_penetration_nonneg(Int32) -> Bool
+
+pub fn law_restitution_clamped(Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

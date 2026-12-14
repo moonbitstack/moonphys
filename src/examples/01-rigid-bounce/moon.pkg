@@ -1,0 +1,7 @@
+import {
+  "moonbitstack/moonphys",
+  "moonbitstack/moonphys/spec",
+  "moonbitstack/moonphys/p2d",
+}
+
+pkgtype(kind: "executable")

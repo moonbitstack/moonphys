@@ -1,0 +1,82 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonphys/spec"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmath",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BodyKind {
+  Static
+  Dynamic
+  Kinematic
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BvhBroadPhase2 {
+  unit_tag : Int32
+}
+pub fn BvhBroadPhase2::new() -> Self
+pub impl BroadPhase2 for BvhBroadPhase2
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BvhBroadPhase3 {
+  unit_tag : Int32
+}
+pub fn BvhBroadPhase3::new() -> Self
+pub impl BroadPhase3 for BvhBroadPhase3
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Contact2D {
+  a : Int32
+  b : Int32
+  nx : Double
+  ny : Double
+  penetration : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Contact3D {
+  a : Int32
+  b : Int32
+  nx : Double
+  ny : Double
+  nz : Double
+  penetration : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Material {
+  restitution : Double
+  friction : Double
+}
+pub fn Material::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Shape2D {
+  Circle(Double)
+  Box2(Double, Double)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Shape3D {
+  Sphere(Double)
+  Box3(Double, Double, Double)
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait BroadPhase2 {
+  fn query_pairs(Self, Array[@moonmath.Aabb2]) -> Array[(Int32, Int32)]
+}
+
+pub(open) trait BroadPhase3 {
+  fn query_pairs(Self, Array[@moonmath.Aabb3]) -> Array[(Int32, Int32)]
+}

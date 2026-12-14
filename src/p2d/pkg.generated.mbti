@@ -1,0 +1,52 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonphys/p2d"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonphys/spec",
+}
+
+// Values
+pub fn toi_circle_circle(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Double?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Body2D {
+  mut x : Double
+  mut y : Double
+  mut vx : Double
+  mut vy : Double
+  inv_mass : Double
+  shape : @spec.Shape2D
+  material : @spec.Material
+  kind : @spec.BodyKind
+}
+pub fn Body2D::dynamic(Double, Double, Double, @spec.Shape2D, material? : @spec.Material) -> Self
+pub fn Body2D::static_body(Double, Double, @spec.Shape2D, material? : @spec.Material) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DistanceJoint2D {
+  a : Int32
+  b : Int32
+  rest_len : Double
+  stiffness : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct World2D {
+  gx : Double
+  gy : Double
+  bodies : Array[Body2D]
+  joints : Array[DistanceJoint2D]
+}
+pub fn World2D::add_body(Self, Body2D) -> Int32
+pub fn World2D::add_distance_joint(Self, Int32, Int32, Double, stiffness? : Double) -> Unit
+pub fn World2D::new(gx? : Double, gy? : Double) -> Self
+pub fn World2D::state_hash(Self) -> UInt64
+pub fn World2D::step(Self, Double) -> Unit
+
+// Type aliases
+
+// Traits
