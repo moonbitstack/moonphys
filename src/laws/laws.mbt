@@ -49,7 +49,10 @@ pub fn law_broadphase_overlap_sym(
   b_min : Int32,
   b_max : Int32,
 ) -> Bool where {
-  proof_require: a_min <= a_max && b_min <= b_max && a_min <= b_max && b_min <= a_max,
+  proof_require: a_min <= a_max &&
+  b_min <= b_max &&
+  a_min <= b_max &&
+  b_min <= a_max,
   proof_ensure: res => res == true,
 } {
   b_min <= a_max && a_min <= b_max
