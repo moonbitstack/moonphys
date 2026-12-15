@@ -1,4 +1,5 @@
 import {
   "moonbitstack/moonmath",
   "moonbitstack/moonphys/spec",
+  "moonbitstack/moonsync/par",
 }

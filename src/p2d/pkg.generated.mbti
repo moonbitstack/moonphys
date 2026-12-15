@@ -4,6 +4,7 @@ package "moonbitstack/moonphys/p2d"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonphys/spec",
+  "moonbitstack/moonsync/par",
 }
 
 // Values
@@ -43,6 +44,8 @@ pub(all) struct World2D {
 }
 pub fn World2D::add_body(Self, Body2D) -> Int32
 pub fn World2D::add_distance_joint(Self, Int32, Int32, Double, stiffness? : Double) -> Unit
+pub fn World2D::integrate_parallel(Self, Double, schedule? : @par.ParSchedule, grain? : Int32) -> Unit
+pub fn World2D::kinetic_energy_det(Self, workers? : Int32) -> Double
 pub fn World2D::new(gx? : Double, gy? : Double) -> Self
 pub fn World2D::state_hash(Self) -> UInt64
 pub fn World2D::step(Self, Double) -> Unit
