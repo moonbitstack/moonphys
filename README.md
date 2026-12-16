@@ -19,3 +19,7 @@ test "readme quick start" {
   assert_eq(id, 0)
 }
 ```
+
+## Conformance
+
+- Rigid-body impulse, constraint solver, and deterministic fixed-step invariants proved in `src/laws` (`moon prove src/laws`) and checked via `scripts/verify_phys_ref.py`.
