@@ -1,0 +1,10 @@
+import {
+  "moonbitstack/moonmath",
+  "moonbitstack/moonphys",
+  "moonbitstack/moonphys/p2d",
+  "moonbitstack/moonphys/p3d",
+  "moonbitstack/moonphys/spec",
+  "moonbitstack/moonsync/par",
+}
+
+pkgtype(kind: "executable")

@@ -1,0 +1,13 @@
+import {
+  "moonbitstack/moonmath",
+  "moonbitstack/moonphys",
+  "moonbitstack/moonphys/p2d",
+  "moonbitstack/moonphys/p3d",
+  "moonbitstack/moonphys/spec",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")

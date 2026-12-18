@@ -1,0 +1,52 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonphys/examples/browser"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn w2_add_box(Double, Double, Double, Double, Bool, Double, Double) -> Int32
+
+pub fn w2_add_circle(Double, Double, Double, Bool, Double, Double) -> Int32
+
+pub fn w2_add_joint(Int32, Int32, Double, Double) -> Unit
+
+pub fn w2_reset(Double) -> Int32
+
+pub fn w2_set_velocity(Int32, Double, Double) -> Unit
+
+pub fn w2_state() -> String
+
+pub fn w2_step(Double) -> Unit
+
+pub fn w2_toi(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Double
+
+pub fn w3_add_box(Double, Double, Double, Double, Double, Double, Bool, Double, Double) -> Int32
+
+pub fn w3_add_sphere(Double, Double, Double, Double, Bool, Double, Double) -> Int32
+
+pub fn w3_probe_gjk(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Bool
+
+pub fn w3_probe_ray(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Double
+
+pub fn w3_reset(Double) -> Int32
+
+pub fn w3_set_velocity(Int32, Double, Double, Double) -> Unit
+
+pub fn w3_state() -> String
+
+pub fn w3_step(Double) -> Unit
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+type Rig2D
+
+#derive(@debug.Debug)
+type Rig3D
+
+// Type aliases
+
+// Traits
