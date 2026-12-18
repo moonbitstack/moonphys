@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2096%2096'%3E%3Cpath%20d='M7%209L38%2024L22%2030Z'%20fill='%2523b63e27'/%3E%3Cpath%20d='M89%2087L58%2072L74%2066Z'%20fill='%2523bc8d3e'/%3E%3Ccircle%20cx='37'%20cy='37'%20r='14'%20fill='%2523b63e27'/%3E%3Ccircle%20cx='59'%20cy='59'%20r='14'%20fill='%2523bc8d3e'/%3E%3Cpath%20d='M48%2042.6L50.2%2046.1L53.7%2048L50.2%2049.9L48%2053.4L45.8%2049.9L42.3%2048L45.8%2046.1Z'%20fill='%2523b43c26'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonphys — Deterministic 2D &amp; 3D Rigid-Body Physics in MoonBit</title>
+<meta name="description" content="Moonphys is a deterministic 2D and 3D collision detection and rigid-body physics engine in pure MoonBit: BVH broad phase, contact response, swept CCD, distance joints and parallel integration on four backends.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IM+Fell+English+SC&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="strip">
+    <div class="strip-left">
+      <span>Vol. I — No.  1</span>
+      <span class="orn-star" aria-hidden="true">◆</span>
+      <span class="dateline" id="dateline">London</span>
+    </div>
+    <div class="strip-right">
+      <div class="lang-switch" role="group" aria-label="Edition language">
+        <button type="button" class="stamp" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="stamp" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <div class="impression" role="group" aria-label="Impression">
+        <span class="imp-label" data-zh="印次">Impression</span>
+        <button type="button" class="stamp" data-impression="system" aria-pressed="true" data-zh="随境">System</button>
+        <button type="button" class="stamp" data-impression="light" aria-pressed="false" data-zh="白昼">Daylight</button>
+        <button type="button" class="stamp" data-impression="dark" aria-pressed="false" data-zh="夜灯">Candlelight</button>
+        <button type="button" class="stamp" data-impression="scheduled" aria-pressed="false" data-zh="定时">Scheduled</button>
+      </div>
+      <details class="tz-menu" id="tz-menu">
+        <summary aria-label="Time zone"><span id="tz-current">Europe/London</span></summary>
+        <div class="tz-panel scroll" id="tz-list" aria-label="Time zone ledger"></div>
+        <p class="tz-hint" id="tz-hint"></p>
+      </details>
+    </div>
+  </div>
+
+  <div class="masthead">
+    <div class="ear ear-l">
+      <p><span class="cap" data-zh="刊行缘起">By Authority</span><span data-zh="为刚体、接触与约束的精确研究而刊行。">Published for the exacting study of rigid bodies, contacts and constraints.</span></p>
+      <p><span data-zh="第一卷 · 每页一先令">Volume I · One shilling the sheet.</span></p>
+    </div>
+    <div class="masthead-centre">
+      <p class="est" data-zh="确定性动力学学报">A Journal of Deterministic Dynamics</p>
+      <a class="wordmark" href="index.html" aria-label="Moonphys front page">
+        <img class="logo-mark" src="assets/logo.svg" alt="" width="96" height="96">
+        <span class="wordmark-text">Moonphys</span>
+      </a>
+      <p class="subtitle" data-zh="刚体、接触与连续碰撞学报">The Journal of Rigid Bodies, Contacts &amp; Continuous Collisions</p>
+    </div>
+    <div class="ear ear-r">
+      <p><span class="cap" data-zh="印制四版">Printed Upon Four Presses</span><span data-zh="wasm · wasm-gc · js · native">wasm · wasm-gc · js · native</span></p>
+      <p><span data-zh="无需任何 GPU 铜版">No copper plate of GPU required.</span></p>
+    </div>
+  </div>
+
+  <nav class="index-bar" aria-label="Sections">
+    <a href="index.html" aria-current="page" data-zh="首页">Front Page</a><span class="orn" aria-hidden="true">◆</span><a href="guide.html" data-zh="指南">Dispatches</a><span class="orn" aria-hidden="true">◆</span><a href="api.html" data-zh="参考">Reference</a><span class="orn" aria-hidden="true">◆</span><a href="demo.html" data-zh="实验室">Laboratory</a>
+    <span class="orn" aria-hidden="true">◆</span>
+    <a class="gh-link" href="https://github.com/moonbitstack/moonphys" data-zh="代码仓库"><svg viewBox='0 0 16 16' aria-hidden='true'><path fill='currentColor' d='M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z'/></svg><span data-zh="代码仓库">Repository</span></a>
+  </nav>
+</header>
+<main class="sheet">
+<section class="front-page" id="front">
+  <aside class="rail rail-left">
+    <div class="rail-grid">
+      <div class="ledger">
+        <div class="ledger-head"><span data-zh="公报摘要">Bulletin</span><span class="no">No. 1</span></div>
+        <ul class="fact-list">
+          <li><span class="k" data-zh="维度">Worlds</span><span class="v">2D &amp; 3D</span></li>
+          <li><span class="k" data-zh="形状">Shapes</span><span class="v">Circle · Box · Sphere</span></li>
+          <li><span class="k" data-zh="宽相">Broad phase</span><span class="v">Bvh2 / Bvh3</span></li>
+          <li><span class="k" data-zh="窄相">Narrow phase</span><span class="v">Contacts &amp; normals</span></li>
+          <li><span class="k" data-zh="求解">Solver</span><span class="v">Impulse + position</span></li>
+          <li><span class="k" data-zh="后端">Backends</span><span class="v">wasm · wasm-gc · js · native</span></li>
+          <li><span class="k" data-zh="图形依赖">GPU needed</span><span class="v" data-zh="无">None</span></li>
+        </ul>
+      </div>
+      <div class="ledger">
+        <div class="ledger-head"><span data-zh="电讯短讯">Telegraphic Notes</span><span class="no">§ 2</span></div>
+        <p class="small-note" data-zh="每一步都是状态与时间步的固定函数；重放同一段输入，FNV-1a 状态哈希逐位重现。">Every step is a fixed function of state and timestep; replay the same inputs and the FNV-1a state hash repeats to the bit.</p>
+        <p class="small-note" data-zh="并行积分在 1、4、8 个工作线程上返回同一串比特，调度器从不改变结果。">Parallel integration returns the same bits on 1, 4 or 8 workers; the schedule never changes the answer.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-head"><span data-zh="本期目录">Contents</span><span class="no">Folio</span></div>
+        <ul class="toc-list">
+          <li><a href="index.html"><span data-zh="首页 · 头条与方程">Front Page · Lead &amp; Equations</span><span class="folio">p. 1</span></a></li>
+          <li><a href="guide.html"><span data-zh="递进指南 · 实地手册">Dispatches · Field Manual</span><span class="folio">p. 2</span></a></li>
+          <li><a href="api.html"><span data-zh="API 参考 · 全文索引">Reference · Full Index</span><span class="folio">p. 3</span></a></li>
+          <li><a href="demo.html"><span data-zh="实验台 · 亲手投放">Laboratory · Drop &amp; Observe</span><span class="folio">p. 4</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <article class="lede-col">
+    <p class="kicker" data-zh="头条文章">The Leading Article</p>
+    <h1 class="lead-title"><span data-zh="确定性，">Determinism,</span> <em data-zh="以铅字铸成。">set in solid type.</em></h1>
+    <p class="lead-deck" data-zh="一份关于接触、约束与连续时间的学报。Moonphys 在每一个后端上以完全相同的方式推进刚体，再用一枚哈希加以证明。">A journal of contacts, constraints and continuous time. <strong>Moonphys</strong> steps rigid bodies the same way on every backend, then proves it with a hash.</p>
+
+    <figure class="plate" id="plate-i">
+      <svg viewBox="0 0 700 270" role="img" aria-label="Copperplate engraving of two hatched bodies approaching, colliding at a contact point with a normal vector and swept trajectory arcs.">
+  <defs>
+    <pattern id="hatch-a" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="0.9"/>
+    </pattern>
+    <pattern id="hatch-b" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <line x1="0" y1="0" x2="0" y2="4.6" stroke="currentColor" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="hatch-floor" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </marker>
+    <clipPath id="clip-a"><circle cx="228" cy="132" r="54"/></clipPath>
+    <clipPath id="clip-b"><circle cx="472" cy="132" r="54"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="684" height="254" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <rect x="13" y="13" width="674" height="244" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="1 3"/>
+  <g stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- datum and swept arcs -->
+    <line x1="40" y1="132" x2="660" y2="132" stroke-width="0.6" stroke-dasharray="5 4" opacity="0.65"/>
+    <path d="M112 168 C168 88 258 74 320 112" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.7"/>
+    <path d="M588 96 C532 176 442 190 380 152" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.7"/>
+    <!-- body A -->
+    <circle cx="228" cy="132" r="54" fill="url(#hatch-a)" fill-opacity="0.55" stroke-width="1.8"/>
+    <circle cx="228" cy="132" r="47" stroke-width="0.5" stroke-dasharray="2 3" opacity="0.65"/>
+    <!-- body B -->
+    <circle cx="472" cy="132" r="54" fill="url(#hatch-b)" fill-opacity="0.45" stroke-width="1.8"/>
+    <circle cx="472" cy="132" r="47" stroke-width="0.5" stroke-dasharray="2 3" opacity="0.65"/>
+    <!-- contact plane, normal and spark -->
+    <line x1="350" y1="44" x2="350" y2="220" stroke-width="0.8" stroke-dasharray="3 3"/>
+    <line x1="350" y1="132" x2="350" y2="62" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="350" y1="132" x2="350" y2="196" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <g stroke-width="1">
+      <line x1="350" y1="132" x2="322" y2="104"/>
+      <line x1="350" y1="132" x2="378" y2="104"/>
+      <line x1="350" y1="132" x2="322" y2="160"/>
+      <line x1="350" y1="132" x2="378" y2="160"/>
+      <line x1="350" y1="132" x2="350" y2="96"/>
+      <line x1="350" y1="132" x2="350" y2="168"/>
+      <line x1="350" y1="132" x2="314" y2="132"/>
+      <line x1="350" y1="132" x2="386" y2="132"/>
+    </g>
+    <circle cx="350" cy="132" r="4.2" fill="currentColor" stroke="none"/>
+    <!-- velocity arrows -->
+    <line x1="86" y1="132" x2="150" y2="132" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <line x1="614" y1="132" x2="550" y2="132" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <line x1="42" y1="132" x2="42" y2="70" stroke-width="0.7" opacity="0.7"/>
+    <line x1="42" y1="132" x2="80" y2="132" stroke-width="0.7" opacity="0.7"/>
+    <!-- hatch floor strip -->
+    <rect x="40" y="228" width="620" height="14" fill="url(#hatch-floor)" fill-opacity="0.5" stroke-width="0.8"/>
+    <!-- measurement ticks -->
+    <g stroke-width="0.7" opacity="0.75">
+      <line x1="228" y1="212" x2="228" y2="224"/>
+      <line x1="472" y1="212" x2="472" y2="224"/>
+      <line x1="350" y1="212" x2="350" y2="224"/>
+      <line x1="228" y1="218" x2="472" y2="218"/>
+      <line x1="228" y1="215" x2="228" y2="221"/>
+      <line x1="472" y1="215" x2="472" y2="221"/>
+    </g>
+  </g>
+  <g fill="currentColor" font-family="IM Fell English SC, Old Standard TT, serif" font-size="11" letter-spacing="1.2">
+    <text x="66" y="120">v_A</text>
+    <text x="592" y="120">v_B</text>
+    <text x="360" y="82">n</text>
+    <text x="360" y="184">contact pair</text>
+    <text x="176" y="205">BODY A · m₁</text>
+    <text x="438" y="205">BODY B · m₂</text>
+    <text x="246" y="242">Δp = v · Δt</text>
+    <text x="488" y="242">t* ∈ [0, 1]</text>
+  </g>
+</svg>
+      <figcaption class="plate-caption" data-zh="图版 I —— 等质量刚体在接触平面上的冲量交换；法线 n 与扫掠轨迹由窄相求解。">Plate I — Impulse exchange between equal masses across a contact plane; the normal n and swept arcs are resolved by the narrow phase.</figcaption>
+    </figure>
+
+    <div class="prose-cols">
+      <p data-zh="关于碰撞的学问应当像旧式印刷一样可靠：放进同一副铅字，就得到同一页。Moonphys 把这句话做成了计算结构。二维与三维世界共享同一套形状与材质的契约，刚体按固定步长推进；重力先进入速度，宽相在 BVH 中找出叠盒对，窄相给出单位法线与穿透深度，冲量按恢复系数与逆质量之和分配。">The study of collision ought to be as dependable as letterpress: put in the same type, and the same page comes out. Moonphys makes that a computational structure. The 2D and 3D worlds share one contract for shapes and materials, and bodies advance on a fixed step. Gravity enters velocity first; the broad phase finds overlapping boxes in a BVH; the narrow phase returns a unit normal and a penetration depth; the impulse is shared by restitution and the sum of inverse masses.</p>
+      <p data-zh="接触之后，位置修正把重叠按比例推开，距离关节把成对的刚体拉回静止长度，连续碰撞则以二次方程求出扫掠圆的首个撞击时刻。三维世界里，球与盒、射线与球都有独立的判定函数；并行积分与动能归约把工作分给多个线程，却把结果比特原样收回。">After contact, positional correction separates the overlap, distance joints pull pairs back toward their rest length, and continuous collision solves a quadratic for the first time of impact of swept circles. In three dimensions, spheres, boxes, rays and spheres each have their own predicate; parallel integration distributes work across threads and collects the result bit for bit.</p>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn-stamp" href="guide.html"><span data-zh="读递进指南">Read the Dispatches</span><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn-stamp solid" href="demo.html"><span data-zh="进入实验台">Enter the Laboratory</span><span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </article>
+
+  <aside class="rail rail-right">
+    <div class="ledger">
+      <div class="ledger-head"><span data-zh="本刊要目">Inside This Issue</span><span class="no">Folio</span></div>
+      <ol class="article-list">
+        <li><a href="guide.html#world"><span class="art-no">Article I</span><span class="art-title" data-zh="安放第一座二维世界">Setting the First World</span><span class="art-dek" data-zh="从安装依赖到推进 120 步，读到真实输出。">From installation to 120 steps with the real output.</span></a></li>
+        <li><a href="guide.html#broadphase"><span class="art-no">Article II</span><span class="art-title" data-zh="亲手调用 BVH 宽相">Broad Phase by Hand</span><span class="art-dek" data-zh="一次查询，每个重叠对只出现一次。">One query; every overlapping pair reported once.</span></a></li>
+        <li><a href="guide.html#ccd"><span class="art-no">Article III</span><span class="art-title" data-zh="扫掠碰撞与撞击时刻">Swept Collisions</span><span class="art-dek" data-zh="二次方程给出区间内的精确时刻。">The time of impact from a single quadratic.</span></a></li>
+        <li><a href="guide.html#parallel"><span class="art-no">Article IV</span><span class="art-title" data-zh="并行，却逐位相同">Parallel, Bit for Bit</span><span class="art-dek" data-zh="调度器换了，状态哈希不动。">Change the schedule; the state hash stays put.</span></a></li>
+        <li><a href="demo.html"><span class="art-no">Article V</span><span class="art-title" data-zh="实验台已经开门">The Laboratory Is Open</span><span class="art-dek" data-zh="投放刚体，观察宽相、关节与 CCD。">Drop bodies and watch pairs, joints and CCD.</span></a></li>
+      </ol>
+    </div>
+    <div class="ledger">
+      <div class="ledger-head"><span data-zh="编者按">Notice</span><span class="no">Editor</span></div>
+      <p class="small-note" data-zh="本刊只关心三件事：同样的输入得到同样的输出；接触的法线指向正确的一侧；并行不会偷偷改变求和次序。">This journal cares about three things: the same input yields the same output; a contact normal points to the right side; and parallelism never quietly changes the order of a sum.</p>
+      <div class="editor-seal"><span class="seal-title" data-zh="主编谕令">By Order of the Editor</span><span data-zh="先定步长，再核哈希；哈希不符，其余一概不信。">Fix the step, then check the hash; if the hash differs, nothing else is believed.</span></div>
+    </div>
+    <div class="ledger">
+      <div class="ledger-head"><span data-zh="仓库">Repository</span><span class="no">GitHub</span></div>
+      <p class="small-note" data-zh="源码、许可证与问题都在 moonbitstack/moonphys，版本发布在 mooncakes.io。">Sources, licence and issues live at moonbitstack/moonphys; releases are published on mooncakes.io.</p>
+      <a class="btn-stamp" href="https://github.com/moonbitstack/moonphys"><svg viewBox='0 0 16 16' aria-hidden='true'><path fill='currentColor' d='M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z'/></svg><span data-zh="源码与许可">Source &amp; Licence</span></a>
+    </div>
+  </aside>
+</section>
+
+<div class="section-flag"><span class="sec-no">Plate II</span><span data-zh="本院方程">The Equations of the House</span></div>
+
+<section class="equations" aria-label="Equations of the house">
+  <div class="eq-plate">
+    <p class="eq-label" data-zh="半隐式积分">Semi-implicit integration</p>
+    <p class="formula"><span class="var">v</span> <span class="op">←</span> <span class="var">v</span> <span class="op">+</span> <span class="var">g</span> <span class="op">·</span> Δ<span class="var">t</span><br><span class="var">p</span> <span class="op">←</span> <span class="var">p</span> <span class="op">+</span> <span class="var">v</span> <span class="op">·</span> Δ<span class="var">t</span></p>
+    <p class="eq-note" data-zh="公开的积分与动能计算都逐位遵循此式；并行实现只在被分配的下标上做同样的事，最终按固定次序归约。">The public integration and kinetic-energy calls follow this exactly; the parallel path does the same on assigned indices and reduces in a fixed order.</p>
+  </div>
+  <div class="eq-plate">
+    <p class="eq-label" data-zh="法向冲量">Normal impulse</p>
+    <p class="formula"><span class="var">j</span> <span class="op">=</span> −(1 <span class="op">+</span> <span class="var">e</span>) <span class="op">·</span> <span class="var">v</span><sub>n</sub> <span class="op">/</span> (<span class="var">m</span><sub>a</sub><sup>−1</sup> <span class="op">+</span> <span class="var">m</span><sub>b</sub><sup>−1</sup>)</p>
+    <p class="eq-note" data-zh="v_n = (v_b − v_a) · n 只作用于相互接近的接触；恢复系数取两材质中的较大者，位置修正再按 0.8 的比例分离重叠。">Where <span class="var">v</span><sub>n</sub> = (<span class="var">v</span><sub>b</sub> − <span class="var">v</span><sub>a</sub>) · <span class="var">n</span> applies only to closing contacts; restitution takes the larger of the two materials, and positional correction separates the overlap at 0.8.</p>
+  </div>
+  <div class="eq-plate">
+    <p class="eq-label" data-zh="扫掠圆-圆">Swept circle–circle</p>
+    <p class="formula">‖Δ<span class="var">p</span> <span class="op">+</span> <span class="var">t</span><sup>*</sup> Δ<span class="var">v</span>‖ <span class="op">=</span> <span class="var">r</span><sub>1</sub> <span class="op">+</span> <span class="var">r</span><sub>2</sub></p>
+    <p class="eq-note" data-zh="toi_circle_circle 返回 [0, 1] 内的最早撞击时刻；已经重叠时为 Some(0.0)，永不相遇时为 None。">toi_circle_circle returns the earliest impact fraction in [0, 1]; already overlapping is Some(0.0), never meeting is None.</p>
+  </div>
+</section>
+
+<div class="section-flag"><span class="sec-no">No. III</span><span data-zh="专栏与常设">Departments &amp; Regular Features</span></div>
+
+<section class="departments" aria-label="Departments">
+  <article class="dept">
+    <svg class="dept-icon" viewBox="0 0 64 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="4" width="16" height="12"/><rect x="42" y="4" width="16" height="12"/><rect x="4" y="23" width="16" height="12"/><rect x="42" y="23" width="16" height="12"/><path d="M20 10h9v9h13M20 29h9v-9h13"/><line x1="29" y1="10" x2="29" y2="29" stroke-dasharray="2 2"/></g></svg>
+    <div class="dept-head"><span class="dept-no">I.</span><h3 data-zh="BVH 宽相">Bvh Broad Phase</h3></div>
+    <p data-zh="把每个刚体的包围盒交给 Bvh2 或 Bvh3，query_pairs 保证每个重叠对只返回一次，并统一写成 i &lt; j。">Hand every body's bounding box to Bvh2 or Bvh3; query_pairs reports each overlapping pair once, always with i &lt; j.</p>
+    <a class="read-on" href="guide.html#broadphase" data-zh="阅指南 →">Read the dispatch →</a>
+  </article>
+  <article class="dept">
+    <svg class="dept-icon" viewBox="0 0 64 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="23" cy="19" r="10"/><circle cx="41" cy="19" r="10"/><path d="M12 8l6 4M52 30l-6-4"/><line x1="32" y1="7" x2="32" y2="13"/><line x1="32" y1="25" x2="32" y2="31"/></g></svg>
+    <div class="dept-head"><span class="dept-no">II.</span><h3 data-zh="接触与冲量">Contact &amp; Impulse</h3></div>
+    <p data-zh="圆-圆、圆-盒与盒-盒接触都给出单位法线与穿透深度；材质携带恢复系数与摩擦，静态体永不被推动。">Circle–circle, circle–box and box–box contacts return a unit normal and penetration depth; materials carry restitution and friction, and static bodies are never pushed.</p>
+    <a class="read-on" href="api.html#p2d" data-zh="阅参考 →">Read the reference →</a>
+  </article>
+  <article class="dept">
+    <svg class="dept-icon" viewBox="0 0 64 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="9" cy="19" r="4"/><circle cx="20" cy="19" r="4" stroke-dasharray="2 2"/><circle cx="31" cy="19" r="4" stroke-dasharray="2 2"/><circle cx="42" cy="19" r="4" stroke-dasharray="2 2"/><circle cx="53" cy="19" r="4"/><line x1="13" y1="19" x2="49" y2="19"/><path d="M53 11l6 8-6 8" /></g></svg>
+    <div class="dept-head"><span class="dept-no">III.</span><h3 data-zh="连续扫掠">Continuous Sweeps</h3></div>
+    <p data-zh="扫掠圆在时间步内解二次方程，返回 [0, 1] 中的最早撞击时刻；起点重叠即报 0，永不相遇则为 None。">Swept circles solve a quadratic within the step and return the earliest impact in [0, 1]; overlap at the start reports 0, never meeting reports None.</p>
+    <a class="read-on" href="guide.html#ccd" data-zh="阅指南 →">Read the dispatch →</a>
+  </article>
+  <article class="dept">
+    <svg class="dept-icon" viewBox="0 0 64 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="19" r="4"/><circle cx="56" cy="19" r="4"/><path d="M12 19c4-9 7 9 11 0s7 9 11 0 7 9 11 0 5-4 7-2"/></g></svg>
+    <div class="dept-head"><span class="dept-no">IV.</span><h3 data-zh="距离关节">Distance Joints</h3></div>
+    <p data-zh="软距离约束按刚度把两个刚体拉向静止长度，修正量按逆质量分配，固定锚点因此纹丝不动。">A soft distance constraint pulls a pair toward its rest length by stiffness; the correction splits by inverse mass, so fixed anchors stay fixed.</p>
+    <a class="read-on" href="guide.html#joints" data-zh="阅指南 →">Read the dispatch →</a>
+  </article>
+  <article class="dept">
+    <svg class="dept-icon" viewBox="0 0 64 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 30l14-8 18 8-14 8-18-8zM14 30V16l14-8 18 8v14M28 22v12"/><circle cx="24" cy="14" r="5"/></g></svg>
+    <div class="dept-head"><span class="dept-no">V.</span><h3 data-zh="三维判定">The Third Dimension</h3></div>
+    <p data-zh="World3D 推进球与盒；gjk_sphere_box 判断球盒相交，raycast_sphere 给出射线撞击距离，起点在球内时返回 0。">World3D steps spheres and boxes; gjk_sphere_box tests sphere–box overlap, raycast_sphere returns the ray hit distance and 0 when the origin is inside.</p>
+    <a class="read-on" href="guide.html#space3d" data-zh="阅指南 →">Read the dispatch →</a>
+  </article>
+  <article class="dept">
+    <svg class="dept-icon" viewBox="0 0 64 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 30V10M16 30V16M24 30V8M32 30V14M40 30V20M48 30V6M56 30V18"/><line x1="4" y1="31" x2="60" y2="31"/></g></svg>
+    <div class="dept-head"><span class="dept-no">VI.</span><h3 data-zh="并行与逐位确定">Parallel &amp; Deterministic</h3></div>
+    <p data-zh="par_for 积分与 par_reduce_det 动能归约在任意工作线程数下逐位一致；state_hash 用 FNV-1a 把状态压成一枚收据。">par_for integration and par_reduce_det kinetic energy agree bit for bit across worker counts; state_hash seals the state with FNV-1a.</p>
+    <a class="read-on" href="guide.html#parallel" data-zh="阅指南 →">Read the dispatch →</a>
+  </article>
+</section>
+
+<div class="section-flag"><span class="sec-no">No. IV</span><span data-zh="读者来信 · 一段可编译的样板">From the Correspondence · A Compilable Specimen</span></div>
+
+<section class="specimen" id="specimen">
+  <div>
+    <h2 data-zh="一页铅字，六十次呼吸。">One page of type, sixty beats to the second.</h2>
+    <p data-zh="这里没有手写的演示数值。下面的代码块真的会被脚本检查编译，右侧输出则来自同一个程序在原生后端上的实际运行：一块地面、一只球、两个索引与一枚哈希。">No hand-written sample numbers here. The block below is really compiled by the snippet checker, and the output beside it comes from running the same program on the native backend: a floor, a ball, two indices and one hash.</p>
+    <p data-zh="想改动重力、恢复系数或形状？改变量再重跑即可；换一个后端，哈希依旧是同一串数字。">Change gravity, restitution or the shape, then run it again; switch backends, and the hash is still the same string of digits.</p>
+    <div class="cta-row">
+      <a class="btn-stamp" href="guide.html"><span data-zh="继续读指南">Continue to the Manual</span><span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div>
+    <div class="codeplate">
+  <div class="plate-cap"><span>A floor, a falling ball, two indices</span><span class="lang">mbt · Listing 1</span></div>
+  <pre class="scroll" data-lang="mbt">let world = @moonphys.world2d(gx=0.0, gy=-9.80665)
+let ground = @p2d.Body2D::static_body(0.0, -0.5, @spec.Shape2D::Box2(6.0, 0.5))
+let ball = @p2d.Body2D::dynamic(0.0, 3.0, 1.0, @spec.Shape2D::Circle(0.5))
+let ground_id = world.add_body(ground)
+let ball_id = world.add_body(ball)
+for _i = 0; _i &lt; 120; _i = _i + 1 {
+  world.step(1.0 / 60.0)
+}
+assert_eq(ground_id, 0)
+assert_eq(ball_id, 1)</pre>
+<pre class="output scroll" data-lang="text">ground_id = 0 · ball_id = 1
+ball.y = 0.5593137702222222
+ball.vy = -0.12258312500000113
+state_hash = 6749732189430291683</pre>
+</div>
+  </div>
+</section>
+
+<div class="section-flag"><span class="sec-no">Plate IV</span><span data-zh="向着实验台">To the Laboratory</span></div>
+
+<section class="specimen" id="lab-teaser">
+  <div>
+    <h2 data-zh="把铅字放下，让它们自己动。">Put the type down and let it move.</h2>
+    <p data-zh="实验台把本库编译成 JavaScript 后在浏览器里真跑：点击图版投放圆或盒，添一条距离关节，观察 BVH 宽相配对、状态哈希、toi_circle_circle 的撞击时刻以及三维的 gjk_sphere_box 与 raycast_sphere 探针。">The laboratory compiles this library to JavaScript and runs it in your browser: click the plate to drop a circle or a box, link a distance joint, and watch BVH broad-phase pairs, the state hash, a toi_circle_circle impact probe, and 3D gjk_sphere_box and raycast_sphere probes.</p>
+    <p data-zh="页面只负责绘画；每一个数字都直接来自编译出的 moonphys 模块。">The page only paints; every number comes straight from the compiled moonphys module.</p>
+    <div class="cta-row">
+      <a class="btn-stamp solid" href="demo.html"><span data-zh="打开实验台">Open the Laboratory</span><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn-stamp" href="api.html"><span data-zh="查阅参考">Consult the Reference</span><span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="note">
+    <span class="note-label" data-zh="如何阅读">How to read the bench</span>
+    <span data-zh="红色刚体是动态体，空心线框是静态边界，黄铜色细线是距离关节，虚线连接的是被 BVH 宽相配成一对的刚体。暂停后仍可继续投放，或点击重置重新布置。">Red bodies are dynamic, open outlines are static boundaries, brass lines are distance joints, and dashed ties join bodies that the BVH broad phase paired. You may keep dropping bodies while paused, or reset to rearrange the bench.</span>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h2 data-zh="刊记">Colophon</h2>
+      <p data-zh="Moonphys 是一个以纯 MoonBit 写就的确定性二维与三维碰撞检测及刚体物理引擎。宽相复用 moonmath/spatial 的 BVH，窄相处理圆、盒、球与接触法线，扫掠碰撞给出精确撞击时刻，距离关节与并行积分让结果跨后端逐位一致。">Moonphys is a deterministic 2D and 3D collision detection and rigid-body physics engine written in pure MoonBit. The broad phase reuses the BVH from moonmath/spatial, the narrow phase resolves circles, boxes, spheres and contact normals, swept CCD returns exact times of impact, and distance joints plus parallel integration keep every backend bit-identical.</p>
+    </div>
+    <div class="foot-col">
+      <h2 data-zh="目录">Contents</h2>
+      <ul>
+        <li><a href="index.html" data-zh="首页">Front Page</a></li>
+        <li><a href="guide.html" data-zh="递进指南">Dispatches</a></li>
+        <li><a href="api.html" data-zh="API 参考">Reference</a></li>
+        <li><a href="demo.html" data-zh="交互实验台">The Laboratory</a></li>
+        <li><a href="https://github.com/moonbitstack/moonphys" data-zh="源码与许可">Source &amp; Licence</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2 data-zh="发行">The Press</h2>
+      <ul>
+        <li><a href="https://mooncakes.io/docs/moonbitstack/moonphys">mooncakes.io/docs/moonbitstack/moonphys</a></li>
+        <li><a href="https://github.com/moonbitstack/moonphys">github.com/moonbitstack/moonphys</a></li>
+        <li data-zh="Apache-2.0 许可证">Apache-2.0 licence</li>
+      </ul>
+    </div>
+  </div>
+  <div class="colophon">
+    <span data-zh="字体：Playfair Display · Old Standard TT · IM Fell English SC · Courier Prime">Set in Playfair Display, Old Standard TT, IM Fell English SC &amp; Courier Prime</span>
+    <span data-zh="Moonbitstack 印刷所承印 · 第一卷">Printed at the Moonbitstack Press · Volume I</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Moonphys — two bodies in contact, each trailing a silky momentum wake">
+  <defs>
+    <linearGradient id="ta" x1="6" y1="8" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e58f66"/>
+      <stop offset="0.4" stop-color="#b63e27"/>
+      <stop offset="1" stop-color="#6c1b12"/>
+    </linearGradient>
+    <linearGradient id="tb" x1="90" y1="88" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efcf8e"/>
+      <stop offset="0.4" stop-color="#bc8d3e"/>
+      <stop offset="1" stop-color="#6d4d17"/>
+    </linearGradient>
+    <radialGradient id="ha" cx="0.32" cy="0.28" r="0.92">
+      <stop offset="0" stop-color="#f5b896"/>
+      <stop offset="0.35" stop-color="#c3472d"/>
+      <stop offset="1" stop-color="#5f170f"/>
+    </radialGradient>
+    <radialGradient id="hb" cx="0.32" cy="0.28" r="0.92">
+      <stop offset="0" stop-color="#fae6b8"/>
+      <stop offset="0.38" stop-color="#c29340"/>
+      <stop offset="1" stop-color="#644513"/>
+    </radialGradient>
+  </defs>
+  <g>
+    <path d="M7 9 C16 9 29 13 38 24 C33 23 27 25 22 30 C18 21 13 14 7 9 Z" fill="url(#ta)"/>
+    <path d="M89 87 C80 87 67 83 58 72 C63 73 69 71 74 66 C78 75 83 82 89 87 Z" fill="url(#tb)"/>
+    <circle cx="37" cy="37" r="14" fill="url(#ha)"/>
+    <circle cx="59" cy="59" r="14" fill="url(#hb)"/>
+  </g>
+  <path d="M11 11 C19 13 26 19 32 27" fill="none" stroke="#f9e0c2" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <path d="M85 85 C77 83 70 77 64 69" fill="none" stroke="#fdf0cf" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="33" cy="32" r="3.8" fill="#fbe3c8" opacity="0.42"/>
+  <circle cx="55" cy="54" r="3.8" fill="#fff1d0" opacity="0.45"/>
+  <path d="M48 42.6 L50.2 46.1 L53.7 48 L50.2 49.9 L48 53.4 L45.8 49.9 L42.3 48 L45.8 46.1 Z" fill="#b43c26" opacity="0.9"/>
+</svg>

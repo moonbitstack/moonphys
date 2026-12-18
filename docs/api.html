@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2096%2096'%3E%3Cpath%20d='M7%209L38%2024L22%2030Z'%20fill='%2523b63e27'/%3E%3Cpath%20d='M89%2087L58%2072L74%2066Z'%20fill='%2523bc8d3e'/%3E%3Ccircle%20cx='37'%20cy='37'%20r='14'%20fill='%2523b63e27'/%3E%3Ccircle%20cx='59'%20cy='59'%20r='14'%20fill='%2523bc8d3e'/%3E%3Cpath%20d='M48%2042.6L50.2%2046.1L53.7%2048L50.2%2049.9L48%2053.4L45.8%2049.9L42.3%2048L45.8%2046.1Z'%20fill='%2523b43c26'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference — Moonphys API</title>
+<meta name="description" content="Complete API reference for moonphys: root package, spec, p2d, p3d and laws, generated from the interface files and doc comments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IM+Fell+English+SC&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="strip">
+    <div class="strip-left">
+      <span>Vol. I — No.  3</span>
+      <span class="orn-star" aria-hidden="true">◆</span>
+      <span class="dateline" id="dateline">London</span>
+    </div>
+    <div class="strip-right">
+      <div class="lang-switch" role="group" aria-label="Edition language">
+        <button type="button" class="stamp" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="stamp" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <div class="impression" role="group" aria-label="Impression">
+        <span class="imp-label" data-zh="印次">Impression</span>
+        <button type="button" class="stamp" data-impression="system" aria-pressed="true" data-zh="随境">System</button>
+        <button type="button" class="stamp" data-impression="light" aria-pressed="false" data-zh="白昼">Daylight</button>
+        <button type="button" class="stamp" data-impression="dark" aria-pressed="false" data-zh="夜灯">Candlelight</button>
+        <button type="button" class="stamp" data-impression="scheduled" aria-pressed="false" data-zh="定时">Scheduled</button>
+      </div>
+      <details class="tz-menu" id="tz-menu">
+        <summary aria-label="Time zone"><span id="tz-current">Europe/London</span></summary>
+        <div class="tz-panel scroll" id="tz-list" aria-label="Time zone ledger"></div>
+        <p class="tz-hint" id="tz-hint"></p>
+      </details>
+    </div>
+  </div>
+
+  <div class="masthead">
+    <div class="ear ear-l">
+      <p><span class="cap" data-zh="刊行缘起">By Authority</span><span data-zh="为刚体、接触与约束的精确研究而刊行。">Published for the exacting study of rigid bodies, contacts and constraints.</span></p>
+      <p><span data-zh="第一卷 · 每页一先令">Volume I · One shilling the sheet.</span></p>
+    </div>
+    <div class="masthead-centre">
+      <p class="est" data-zh="确定性动力学学报">A Journal of Deterministic Dynamics</p>
+      <a class="wordmark" href="index.html" aria-label="Moonphys front page">
+        <img class="logo-mark" src="assets/logo.svg" alt="" width="96" height="96">
+        <span class="wordmark-text">Moonphys</span>
+      </a>
+      <p class="subtitle" data-zh="刚体、接触与连续碰撞学报">The Journal of Rigid Bodies, Contacts &amp; Continuous Collisions</p>
+    </div>
+    <div class="ear ear-r">
+      <p><span class="cap" data-zh="印制四版">Printed Upon Four Presses</span><span data-zh="wasm · wasm-gc · js · native">wasm · wasm-gc · js · native</span></p>
+      <p><span data-zh="无需任何 GPU 铜版">No copper plate of GPU required.</span></p>
+    </div>
+  </div>
+
+  <nav class="index-bar" aria-label="Sections">
+    <a href="index.html" data-zh="首页">Front Page</a><span class="orn" aria-hidden="true">◆</span><a href="guide.html" data-zh="指南">Dispatches</a><span class="orn" aria-hidden="true">◆</span><a href="api.html" aria-current="page" data-zh="参考">Reference</a><span class="orn" aria-hidden="true">◆</span><a href="demo.html" data-zh="实验室">Laboratory</a>
+    <span class="orn" aria-hidden="true">◆</span>
+    <a class="gh-link" href="https://github.com/moonbitstack/moonphys" data-zh="代码仓库"><svg viewBox='0 0 16 16' aria-hidden='true'><path fill='currentColor' d='M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z'/></svg><span data-zh="代码仓库">Repository</span></a>
+  </nav>
+</header>
+<main class="sheet">
+<div class="api-intro">
+  <div>
+    <p class="kicker" data-zh="参考 · 全文类目">Reference · The Full Catalogue</p>
+    <h1 data-zh="条目索引">An Index of Entries</h1>
+    <p data-zh="本页由 scripts/gen_api.py 从各包的 pkg.generated.mbti 与源码文档注释自动排印。界面脚本文档里的每个公开项都在此列出；CI 重跑脚本后若页面有差异即拒绝部署。">This page is typeset by scripts/gen_api.py from each package's pkg.generated.mbti and the doc comments in the sources. Every public item in the interface files is listed here; CI reruns the script and refuses to deploy if the page differs.</p>
+  </div>
+  <div class="api-search">
+    <label for="api-filter" data-zh="检索">Search</label>
+    <input id="api-filter" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. World2D, toi, raycast" aria-label="Filter reference entries">
+  </div>
+</div>
+<div class="api-layout">
+  <aside class="api-index scroll" aria-label="Reference index">
+    <h2 data-zh="类目">Packages &amp; Entries</h2>
+    <ul>
+<li><a href="#api-moonphys-top">moonphys</a><ol class="sub">
+<li><a href="#api-moonphys-new-material">new_material</a></li>
+<li><a href="#api-moonphys-world2d">world2d</a></li>
+<li><a href="#api-moonphys-world3d">world3d</a></li>
+</ol></li>
+<li><a href="#api-spec-top">spec</a><ol class="sub">
+<li><a href="#api-spec-bodykind">BodyKind</a></li>
+<li><a href="#api-spec-bvhbroadphase2">BvhBroadPhase2</a></li>
+<li><a href="#api-spec-bvhbroadphase3">BvhBroadPhase3</a></li>
+<li><a href="#api-spec-contact2d">Contact2D</a></li>
+<li><a href="#api-spec-contact3d">Contact3D</a></li>
+<li><a href="#api-spec-material">Material</a></li>
+<li><a href="#api-spec-shape2d">Shape2D</a></li>
+<li><a href="#api-spec-shape3d">Shape3D</a></li>
+<li><a href="#api-spec-broadphase2">BroadPhase2</a></li>
+<li><a href="#api-spec-broadphase3">BroadPhase3</a></li>
+</ol></li>
+<li><a href="#api-p2d-top">p2d</a><ol class="sub">
+<li><a href="#api-p2d-toi-circle-circle">toi_circle_circle</a></li>
+<li><a href="#api-p2d-body2d">Body2D</a></li>
+<li><a href="#api-p2d-distancejoint2d">DistanceJoint2D</a></li>
+<li><a href="#api-p2d-world2d">World2D</a></li>
+</ol></li>
+<li><a href="#api-p3d-top">p3d</a><ol class="sub">
+<li><a href="#api-p3d-gjk-sphere-box">gjk_sphere_box</a></li>
+<li><a href="#api-p3d-raycast-sphere">raycast_sphere</a></li>
+<li><a href="#api-p3d-body3d">Body3D</a></li>
+<li><a href="#api-p3d-world3d">World3D</a></li>
+</ol></li>
+<li><a href="#api-laws-top">laws</a><ol class="sub">
+<li><a href="#api-laws-law-aabb-ordered">law_aabb_ordered</a></li>
+<li><a href="#api-laws-law-broadphase-overlap-sym">law_broadphase_overlap_sym</a></li>
+<li><a href="#api-laws-law-momentum-conserved">law_momentum_conserved</a></li>
+<li><a href="#api-laws-law-penetration-nonneg">law_penetration_nonneg</a></li>
+<li><a href="#api-laws-law-restitution-clamped">law_restitution_clamped</a></li>
+</ol></li>
+    </ul>
+  </aside>
+  <div class="api-body" id="api-body">
+    <p class="api-empty" data-zh="没有条目匹配这次查询。">No entry matches this enquiry.</p>
+<section class="api-pkg" id="api-moonphys-top">
+<div class="band-head"><h2>moonphys</h2><span class="route">moonbitstack/moonphys</span></div>
+<p>One-call constructors for 2D and 3D worlds, plus the material helper.</p>
+<div class="entry" id="api-moonphys-new-material" data-entry="new_material">
+<h3><span class="kind">fn</span>new_material</h3>
+<pre class="sig scroll">pub fn new_material(restitution? : Double, friction? : Double) -&gt; @spec.Material</pre>
+<p>Create a surface material with the given restitution and friction.
+
+Defaults are <code>0.5</code> restitution and <code>0.3</code> friction.</p>
+</div>
+<div class="entry" id="api-moonphys-world2d" data-entry="world2d">
+<h3><span class="kind">fn</span>world2d</h3>
+<pre class="sig scroll">pub fn world2d(gx? : Double, gy? : Double) -&gt; @p2d.World2D</pre>
+<p>Create a deterministic 2D world.
+
+Gravity defaults to <code>(0.0, -9.80665)</code>. Pass <code>gx</code> and <code>gy</code> to change it.</p>
+</div>
+<div class="entry" id="api-moonphys-world3d" data-entry="world3d">
+<h3><span class="kind">fn</span>world3d</h3>
+<pre class="sig scroll">pub fn world3d(gx? : Double, gy? : Double, gz? : Double) -&gt; @p3d.World3D</pre>
+<p>Create a deterministic 3D world.
+
+Gravity defaults to <code>(0.0, -9.80665, 0.0)</code>. Pass <code>gx</code>, <code>gy</code> or <code>gz</code> to
+change it.</p>
+</div>
+</section>
+<section class="api-pkg" id="api-spec-top">
+<div class="band-head"><h2>spec</h2><span class="route">moonbitstack/moonphys/spec</span></div>
+<p>Shared contracts: shapes, materials, body kinds, contact records, and the open broad-phase traits.</p>
+<div class="entry" id="api-spec-bodykind" data-entry="bodykind">
+<h3><span class="kind">enum</span>BodyKind</h3>
+<p>How a body is moved by the solver.
+
+<code>Static</code> bodies never move and have infinite mass. <code>Dynamic</code> bodies are
+integrated with gravity, impulse response and positional correction.
+<code>Kinematic</code> bodies keep their velocity but are not pushed by gravity.</p>
+<pre class="sig scroll">pub(all) enum BodyKind {</pre>
+<ul class="variants"><li>Static</li><li>Dynamic</li><li>Kinematic</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+</div>
+<div class="entry" id="api-spec-bvhbroadphase2" data-entry="bvhbroadphase2">
+<h3><span class="kind">struct</span>BvhBroadPhase2</h3>
+<p>2D broad phase backed by <code>@moonmath/spatial</code>'s bounding volume hierarchy.
+
+<code>query_pairs</code> inserts every AABB into a <code>Bvh2</code> and returns each overlapping
+pair once, with <code>i &lt; j</code> and indices in the input order.</p>
+<pre class="sig scroll">pub(all) struct BvhBroadPhase2 {</pre>
+<ul class="variants"><li>unit_tag : Int32</li></ul>
+<p>The type implements <code>BroadPhase2</code>, and derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="member" id="api-spec-bvhbroadphase2-new"><pre class="sig scroll">pub fn BvhBroadPhase2::new() -&gt; Self</pre><p>Create an empty <code>BvhBroadPhase2</code> marker.</p></div>
+</div>
+<div class="entry" id="api-spec-bvhbroadphase3" data-entry="bvhbroadphase3">
+<h3><span class="kind">struct</span>BvhBroadPhase3</h3>
+<p>3D broad phase backed by <code>@moonmath/spatial</code>'s bounding volume hierarchy.
+
+<code>query_pairs</code> inserts every AABB into a <code>Bvh3</code> and returns each overlapping
+pair once, with <code>i &lt; j</code> and indices in the input order.</p>
+<pre class="sig scroll">pub(all) struct BvhBroadPhase3 {</pre>
+<ul class="variants"><li>unit_tag : Int32</li></ul>
+<p>The type implements <code>BroadPhase3</code>, and derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="member" id="api-spec-bvhbroadphase3-new"><pre class="sig scroll">pub fn BvhBroadPhase3::new() -&gt; Self</pre><p>Create an empty <code>BvhBroadPhase3</code> marker.</p></div>
+</div>
+<div class="entry" id="api-spec-contact2d" data-entry="contact2d">
+<h3><span class="kind">struct</span>Contact2D</h3>
+<p>A 2D contact manifold: body indices <code>a</code> and <code>b</code>, the unit normal pointing
+from <code>a</code> to <code>b</code>, and the penetration depth along that normal.</p>
+<pre class="sig scroll">pub(all) struct Contact2D {</pre>
+<ul class="variants"><li>a : Int32</li><li>b : Int32</li><li>nx : Double</li><li>ny : Double</li><li>penetration : Double</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+</div>
+<div class="entry" id="api-spec-contact3d" data-entry="contact3d">
+<h3><span class="kind">struct</span>Contact3D</h3>
+<p>A 3D contact manifold: body indices <code>a</code> and <code>b</code>, the unit normal pointing
+from <code>a</code> to <code>b</code>, and the penetration depth along that normal.</p>
+<pre class="sig scroll">pub(all) struct Contact3D {</pre>
+<ul class="variants"><li>a : Int32</li><li>b : Int32</li><li>nx : Double</li><li>ny : Double</li><li>nz : Double</li><li>penetration : Double</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+</div>
+<div class="entry" id="api-spec-material" data-entry="material">
+<h3><span class="kind">struct</span>Material</h3>
+<p>Surface response of a colliding pair.
+
+The solver combines two bodies by taking the larger restitution and the
+configured friction for the contact.</p>
+<pre class="sig scroll">pub(all) struct Material {</pre>
+<ul class="variants"><li>restitution : Double</li><li>friction : Double</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="member" id="api-spec-material-default"><pre class="sig scroll">pub fn Material::default() -&gt; Self</pre><p>The default surface: half-elastic restitution <code>0.5</code> and friction <code>0.3</code>.</p></div>
+</div>
+<div class="entry" id="api-spec-shape2d" data-entry="shape2d">
+<h3><span class="kind">enum</span>Shape2D</h3>
+<p>Collision shape understood by the 2D narrow phase.
+
+<code>Circle(r)</code> is a disc of radius <code>r</code>; <code>Box2(hw, hh)</code> is an axis-aligned box
+with half extents <code>hw</code> and <code>hh</code>.</p>
+<pre class="sig scroll">pub(all) enum Shape2D {</pre>
+<ul class="variants"><li>Circle(Double)</li><li>Box2(Double, Double)</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+</div>
+<div class="entry" id="api-spec-shape3d" data-entry="shape3d">
+<h3><span class="kind">enum</span>Shape3D</h3>
+<p>Collision shape understood by the 3D narrow phase.
+
+<code>Sphere(r)</code> is a ball of radius <code>r</code>; <code>Box3(hw, hh, hd)</code> is an axis-aligned
+box with half extents <code>hw</code>, <code>hh</code> and <code>hd</code>.</p>
+<pre class="sig scroll">pub(all) enum Shape3D {</pre>
+<ul class="variants"><li>Sphere(Double)</li><li>Box3(Double, Double, Double)</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+</div>
+<div class="entry" id="api-spec-broadphase2" data-entry="broadphase2">
+<h3><span class="kind">trait</span>BroadPhase2</h3>
+<p>Broad-phase pair query for 2D axis-aligned bounding boxes.
+
+Implement this trait to plug a custom broad phase into the 2D pipeline.</p>
+<pre class="sig scroll">pub(open) trait BroadPhase2 {
+  fn query_pairs(Self, Array[@moonmath.Aabb2]) -&gt; Array[(Int32, Int32)]
+}</pre>
+<ul class="variants"><li>fn query_pairs(Self, Array[@moonmath.Aabb2]) -&gt; Array[(Int32, Int32)]</li></ul>
+</div>
+<div class="entry" id="api-spec-broadphase3" data-entry="broadphase3">
+<h3><span class="kind">trait</span>BroadPhase3</h3>
+<p>Broad-phase pair query for 3D axis-aligned bounding boxes.
+
+Implement this trait to plug a custom broad phase into the 3D pipeline.</p>
+<pre class="sig scroll">pub(open) trait BroadPhase3 {
+  fn query_pairs(Self, Array[@moonmath.Aabb3]) -&gt; Array[(Int32, Int32)]
+}</pre>
+<ul class="variants"><li>fn query_pairs(Self, Array[@moonmath.Aabb3]) -&gt; Array[(Int32, Int32)]</li></ul>
+</div>
+</section>
+<section class="api-pkg" id="api-p2d-top">
+<div class="band-head"><h2>p2d</h2><span class="route">moonbitstack/moonphys/p2d</span></div>
+<p>2D rigid bodies, the deterministic world solver, distance joints, swept continuous collision, and parallel helpers.</p>
+<div class="entry" id="api-p2d-toi-circle-circle" data-entry="toi_circle_circle">
+<h3><span class="kind">fn</span>toi_circle_circle</h3>
+<pre class="sig scroll">pub fn toi_circle_circle(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -&gt; Double?</pre>
+<p>Swept circle-circle continuous collision detection.
+
+Returns the time of impact in <code>[0, 1]</code> as a fraction of <code>dt</code>, <code>Some(0.0)</code>
+when the circles already overlap, and <code>None</code> when they never meet during
+the step.</p>
+</div>
+<div class="entry" id="api-p2d-body2d" data-entry="body2d">
+<h3><span class="kind">struct</span>Body2D</h3>
+<p>A 2D rigid body: a circle or axis-aligned box with position, velocity,
+inverse mass, surface material and a <code>BodyKind</code>.
+
+<code>inv_mass</code> is <code>1 / mass</code> for dynamic bodies and <code>0</code> for static bodies.
+<code>shape</code> and <code>material</code> travel with the body so the solver stays stateless.</p>
+<pre class="sig scroll">pub(all) struct Body2D {</pre>
+<ul class="variants"><li>mut x : Double</li><li>mut y : Double</li><li>mut vx : Double</li><li>mut vy : Double</li><li>inv_mass : Double</li><li>shape : @spec.Shape2D</li><li>material : @spec.Material</li><li>kind : @spec.BodyKind</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="member" id="api-p2d-body2d-dynamic"><pre class="sig scroll">pub fn Body2D::dynamic(Double, Double, Double, @spec.Shape2D, material? : @spec.Material) -&gt; Self</pre><p>Create a dynamic body with finite <code>mass</code>. A non-positive mass is treated as
+infinite (the body is stored with inverse mass <code>0</code>).
+
+<code>material</code> defaults to <code>@spec.Material::default()</code>.</p></div>
+<div class="member" id="api-p2d-body2d-static-body"><pre class="sig scroll">pub fn Body2D::static_body(Double, Double, @spec.Shape2D, material? : @spec.Material) -&gt; Self</pre><p>Create an immovable body with inverse mass <code>0</code>.
+
+<code>material</code> defaults to <code>@spec.Material::default()</code> and still contributes
+restitution when another body hits it.</p></div>
+</div>
+<div class="entry" id="api-p2d-distancejoint2d" data-entry="distancejoint2d">
+<h3><span class="kind">struct</span>DistanceJoint2D</h3>
+<p>A soft distance joint between bodies <code>a</code> and <code>b</code>.
+
+Each step moves the pair toward <code>rest_len</code> proportionally to <code>stiffness</code>;
+the correction is split by inverse mass so static anchors stay fixed.</p>
+<pre class="sig scroll">pub(all) struct DistanceJoint2D {</pre>
+<ul class="variants"><li>a : Int32</li><li>b : Int32</li><li>rest_len : Double</li><li>stiffness : Double</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+</div>
+<div class="entry" id="api-p2d-world2d" data-entry="world2d">
+<h3><span class="kind">struct</span>World2D</h3>
+<p>A deterministic 2D physics world: gravity, ordered bodies and joints.
+
+Bodies are addressed by their index, which is returned by <code>add_body</code>.</p>
+<pre class="sig scroll">pub(all) struct World2D {</pre>
+<ul class="variants"><li>gx : Double</li><li>gy : Double</li><li>bodies : Array[Body2D]</li><li>joints : Array[DistanceJoint2D]</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="member" id="api-p2d-world2d-add-body"><pre class="sig scroll">pub fn World2D::add_body(Self, Body2D) -&gt; Int32</pre><p>Append <code>body</code> and return its index. Indices are stable until the world is
+rebuilt.</p></div>
+<div class="member" id="api-p2d-world2d-add-distance-joint"><pre class="sig scroll">pub fn World2D::add_distance_joint(Self, Int32, Int32, Double, stiffness? : Double) -&gt; Unit</pre><p>Add a distance joint between bodies <code>a</code> and <code>b</code> with rest length <code>rest_len</code>.
+<code>stiffness</code> defaults to <code>1.0</code>, a full correction each substep.</p></div>
+<div class="member" id="api-p2d-world2d-integrate-parallel"><pre class="sig scroll">pub fn World2D::integrate_parallel(Self, Double, schedule? : @par.ParSchedule, grain? : Int32) -&gt; Unit</pre><p>Integrate all 2D body velocities and positions in parallel via <code>par_for</code>.
+
+The schedule is resolved by <code>@moonsync/par</code>; <code>schedule</code> defaults to
+<code>Static</code> and <code>grain</code> to <code>16</code> work items per chunk. Every dynamic body is
+updated exactly as the serial integration would update it, so the result
+is bit-identical across schedules and worker counts.</p></div>
+<div class="member" id="api-p2d-world2d-kinetic-energy-det"><pre class="sig scroll">pub fn World2D::kinetic_energy_det(Self, workers? : Int32) -&gt; Double</pre><p>Compute total kinetic energy deterministically across worker counts via <code>@par.par_reduce_det</code>.</p></div>
+<div class="member" id="api-p2d-world2d-new"><pre class="sig scroll">pub fn World2D::new(gx? : Double, gy? : Double) -&gt; Self</pre><p>Create an empty world. Gravity defaults to earth gravity along <code>-y</code>
+(<code>0.0</code>, <code>-9.80665</code>).</p></div>
+<div class="member" id="api-p2d-world2d-state-hash"><pre class="sig scroll">pub fn World2D::state_hash(Self) -&gt; UInt64</pre><p>Deterministic FNV-1a state hash across every body's position and velocity.
+
+Two worlds that followed the same inputs produce the same <code>UInt64</code> on all
+targets, which makes rollback and replay verification cheap.</p></div>
+<div class="member" id="api-p2d-world2d-step"><pre class="sig scroll">pub fn World2D::step(Self, Double) -&gt; Unit</pre><p>Advance the world by one fixed timestep <code>dt</code>.
+
+The step applies gravity to dynamic bodies, queries the <code>Bvh2</code> broad phase,
+resolves overlapping pairs with impulse response and positional correction,
+relaxes distance joints, and finally integrates positions. Kinematic bodies
+move by velocity without gravity; static bodies never move.</p></div>
+</div>
+</section>
+<section class="api-pkg" id="api-p3d-top">
+<div class="band-head"><h2>p3d</h2><span class="route">moonbitstack/moonphys/p3d</span></div>
+<p>3D rigid bodies, the world solver, sphere-box overlap, and sphere ray casts.</p>
+<div class="entry" id="api-p3d-gjk-sphere-box" data-entry="gjk_sphere_box">
+<h3><span class="kind">fn</span>gjk_sphere_box</h3>
+<pre class="sig scroll">pub fn gjk_sphere_box(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -&gt; Bool</pre>
+<p>Intersection test between a sphere at <code>(sx, sy, sz)</code> with radius <code>r</code> and an
+axis-aligned box centred at <code>(bx, by, bz)</code> with half extents <code>(hw, hh, hd)</code>.
+
+Returns <code>true</code> when the sphere overlaps or touches the box.</p>
+</div>
+<div class="entry" id="api-p3d-raycast-sphere" data-entry="raycast_sphere">
+<h3><span class="kind">fn</span>raycast_sphere</h3>
+<pre class="sig scroll">pub fn raycast_sphere(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -&gt; Double?</pre>
+<p>Cast a ray <code>(ox, oy, oz) + t * (dx, dy, dz)</code> against a sphere centred at
+<code>(cx, cy, cz)</code> with radius <code>r</code>.
+
+Returns the distance <code>t</code> to the nearest hit, <code>Some(0.0)</code> when the origin is
+inside the sphere, and <code>None</code> when the ray misses.</p>
+</div>
+<div class="entry" id="api-p3d-body3d" data-entry="body3d">
+<h3><span class="kind">struct</span>Body3D</h3>
+<p>A 3D rigid body: a sphere or axis-aligned box with position, velocity,
+inverse mass, surface material and a <code>BodyKind</code>.
+
+<code>inv_mass</code> is <code>1 / mass</code> for dynamic bodies and <code>0</code> for static bodies.</p>
+<pre class="sig scroll">pub(all) struct Body3D {</pre>
+<ul class="variants"><li>mut x : Double</li><li>mut y : Double</li><li>mut z : Double</li><li>mut vx : Double</li><li>mut vy : Double</li><li>mut vz : Double</li><li>inv_mass : Double</li><li>shape : @spec.Shape3D</li><li>material : @spec.Material</li><li>kind : @spec.BodyKind</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="member" id="api-p3d-body3d-dynamic"><pre class="sig scroll">pub fn Body3D::dynamic(Double, Double, Double, Double, @spec.Shape3D, material? : @spec.Material) -&gt; Self</pre><p>Create a dynamic body with finite <code>mass</code>. A non-positive mass is treated as
+infinite (inverse mass <code>0</code>).
+
+<code>material</code> defaults to <code>@spec.Material::default()</code>.</p></div>
+<div class="member" id="api-p3d-body3d-static-body"><pre class="sig scroll">pub fn Body3D::static_body(Double, Double, Double, @spec.Shape3D, material? : @spec.Material) -&gt; Self</pre><p>Create an immovable body with inverse mass <code>0</code>.
+
+<code>material</code> defaults to <code>@spec.Material::default()</code> and still contributes
+restitution when another body hits it.</p></div>
+</div>
+<div class="entry" id="api-p3d-world3d" data-entry="world3d">
+<h3><span class="kind">struct</span>World3D</h3>
+<p>A deterministic 3D physics world: gravity and ordered bodies.
+
+Bodies are addressed by their index, which is returned by <code>add_body</code>.</p>
+<pre class="sig scroll">pub(all) struct World3D {</pre>
+<ul class="variants"><li>gx : Double</li><li>gy : Double</li><li>gz : Double</li><li>bodies : Array[Body3D]</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="member" id="api-p3d-world3d-add-body"><pre class="sig scroll">pub fn World3D::add_body(Self, Body3D) -&gt; Int32</pre><p>Append <code>body</code> and return its index. Indices are stable until the world is
+rebuilt.</p></div>
+<div class="member" id="api-p3d-world3d-integrate-parallel"><pre class="sig scroll">pub fn World3D::integrate_parallel(Self, Double, schedule? : @par.ParSchedule, grain? : Int32) -&gt; Unit</pre><p>Integrate all 3D body velocities and positions in parallel via <code>par_for</code>.
+
+The schedule is resolved by <code>@moonsync/par</code>; <code>schedule</code> defaults to
+<code>Static</code> and <code>grain</code> to <code>16</code> work items per chunk. Every dynamic body is
+updated exactly as the serial integration would update it, so the result
+is bit-identical across schedules and worker counts.</p></div>
+<div class="member" id="api-p3d-world3d-kinetic-energy-det"><pre class="sig scroll">pub fn World3D::kinetic_energy_det(Self, workers? : Int32) -&gt; Double</pre><p>Compute total 3D kinetic energy deterministically across worker counts
+with <code>par_reduce_det</code>.
+
+<code>workers</code> defaults to <code>4</code>. The reduction order is fixed by the parallel
+primitive, so every worker count returns the same bits.</p></div>
+<div class="member" id="api-p3d-world3d-new"><pre class="sig scroll">pub fn World3D::new(gx? : Double, gy? : Double, gz? : Double) -&gt; Self</pre><p>Create an empty world. Gravity defaults to earth gravity along <code>-y</code>
+(<code>0.0</code>, <code>-9.80665</code>, <code>0.0</code>).</p></div>
+<div class="member" id="api-p3d-world3d-step"><pre class="sig scroll">pub fn World3D::step(Self, Double) -&gt; Unit</pre><p>Advance the world by one fixed timestep <code>dt</code>.
+
+The step applies gravity to dynamic bodies, queries the <code>Bvh3</code> broad phase,
+resolves sphere and sphere-box pairs with impulse response and positional
+correction, then integrates positions. Kinematic bodies move by velocity
+without gravity; static bodies never move.</p></div>
+</div>
+</section>
+<section class="api-pkg" id="api-laws-top">
+<div class="band-head"><h2>laws</h2><span class="route">moonbitstack/moonphys/laws</span></div>
+<p>Proof lemmas for <code>moon prove</code>: ordered intervals, non-negative penetration, clamped restitution, conserved momentum, and symmetric overlap.</p>
+<div class="entry" id="api-laws-law-aabb-ordered" data-entry="law_aabb_ordered">
+<h3><span class="kind">fn</span>law_aabb_ordered</h3>
+<pre class="sig scroll">pub fn law_aabb_ordered(Int32, Int32) -&gt; Bool</pre>
+<p>A valid 1D interval has <code>min_v &lt;= max_v</code>.</p>
+</div>
+<div class="entry" id="api-laws-law-broadphase-overlap-sym" data-entry="law_broadphase_overlap_sym">
+<h3><span class="kind">fn</span>law_broadphase_overlap_sym</h3>
+<pre class="sig scroll">pub fn law_broadphase_overlap_sym(Int32, Int32, Int32, Int32) -&gt; Bool</pre>
+<p>Two overlapping intervals satisfy the symmetric overlap test.</p>
+</div>
+<div class="entry" id="api-laws-law-momentum-conserved" data-entry="law_momentum_conserved">
+<h3><span class="kind">fn</span>law_momentum_conserved</h3>
+<pre class="sig scroll">pub fn law_momentum_conserved(Int32, Int32, Int32, Int32) -&gt; Bool</pre>
+<p>A two-body impulse exchange preserves total momentum.</p>
+</div>
+<div class="entry" id="api-laws-law-penetration-nonneg" data-entry="law_penetration_nonneg">
+<h3><span class="kind">fn</span>law_penetration_nonneg</h3>
+<pre class="sig scroll">pub fn law_penetration_nonneg(Int32) -&gt; Bool</pre>
+<p>Penetration depth is never negative.</p>
+</div>
+<div class="entry" id="api-laws-law-restitution-clamped" data-entry="law_restitution_clamped">
+<h3><span class="kind">fn</span>law_restitution_clamped</h3>
+<pre class="sig scroll">pub fn law_restitution_clamped(Int32) -&gt; Bool</pre>
+<p>Restitution stays inside the closed interval <code>[0, 1]</code> once scaled by 1000.</p>
+</div>
+</section>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h2 data-zh="刊记">Colophon</h2>
+      <p data-zh="Moonphys 是一个以纯 MoonBit 写就的确定性二维与三维碰撞检测及刚体物理引擎。宽相复用 moonmath/spatial 的 BVH，窄相处理圆、盒、球与接触法线，扫掠碰撞给出精确撞击时刻，距离关节与并行积分让结果跨后端逐位一致。">Moonphys is a deterministic 2D and 3D collision detection and rigid-body physics engine written in pure MoonBit. The broad phase reuses the BVH from moonmath/spatial, the narrow phase resolves circles, boxes, spheres and contact normals, swept CCD returns exact times of impact, and distance joints plus parallel integration keep every backend bit-identical.</p>
+    </div>
+    <div class="foot-col">
+      <h2 data-zh="目录">Contents</h2>
+      <ul>
+        <li><a href="index.html" data-zh="首页">Front Page</a></li>
+        <li><a href="guide.html" data-zh="递进指南">Dispatches</a></li>
+        <li><a href="api.html" data-zh="API 参考">Reference</a></li>
+        <li><a href="demo.html" data-zh="交互实验台">The Laboratory</a></li>
+        <li><a href="https://github.com/moonbitstack/moonphys" data-zh="源码与许可">Source &amp; Licence</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2 data-zh="发行">The Press</h2>
+      <ul>
+        <li><a href="https://mooncakes.io/docs/moonbitstack/moonphys">mooncakes.io/docs/moonbitstack/moonphys</a></li>
+        <li><a href="https://github.com/moonbitstack/moonphys">github.com/moonbitstack/moonphys</a></li>
+        <li data-zh="Apache-2.0 许可证">Apache-2.0 licence</li>
+      </ul>
+    </div>
+  </div>
+  <div class="colophon">
+    <span data-zh="字体：Playfair Display · Old Standard TT · IM Fell English SC · Courier Prime">Set in Playfair Display, Old Standard TT, IM Fell English SC &amp; Courier Prime</span>
+    <span data-zh="Moonbitstack 印刷所承印 · 第一卷">Printed at the Moonbitstack Press · Volume I</span>
+  </div>
+</footer>
+</body>
+</html>

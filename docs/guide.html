@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2096%2096'%3E%3Cpath%20d='M7%209L38%2024L22%2030Z'%20fill='%2523b63e27'/%3E%3Cpath%20d='M89%2087L58%2072L74%2066Z'%20fill='%2523bc8d3e'/%3E%3Ccircle%20cx='37'%20cy='37'%20r='14'%20fill='%2523b63e27'/%3E%3Ccircle%20cx='59'%20cy='59'%20r='14'%20fill='%2523bc8d3e'/%3E%3Cpath%20d='M48%2042.6L50.2%2046.1L53.7%2048L50.2%2049.9L48%2053.4L45.8%2049.9L42.3%2048L45.8%2046.1Z'%20fill='%2523b43c26'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatches — The Moonphys Field Manual</title>
+<meta name="description" content="A progressive field manual for moonphys: installation, first 2D world, materials, broad phase, distance joints, CCD, 3D queries, parallel integration and deterministic state hashes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IM+Fell+English+SC&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="strip">
+    <div class="strip-left">
+      <span>Vol. I — No.  2</span>
+      <span class="orn-star" aria-hidden="true">◆</span>
+      <span class="dateline" id="dateline">London</span>
+    </div>
+    <div class="strip-right">
+      <div class="lang-switch" role="group" aria-label="Edition language">
+        <button type="button" class="stamp" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="stamp" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <div class="impression" role="group" aria-label="Impression">
+        <span class="imp-label" data-zh="印次">Impression</span>
+        <button type="button" class="stamp" data-impression="system" aria-pressed="true" data-zh="随境">System</button>
+        <button type="button" class="stamp" data-impression="light" aria-pressed="false" data-zh="白昼">Daylight</button>
+        <button type="button" class="stamp" data-impression="dark" aria-pressed="false" data-zh="夜灯">Candlelight</button>
+        <button type="button" class="stamp" data-impression="scheduled" aria-pressed="false" data-zh="定时">Scheduled</button>
+      </div>
+      <details class="tz-menu" id="tz-menu">
+        <summary aria-label="Time zone"><span id="tz-current">Europe/London</span></summary>
+        <div class="tz-panel scroll" id="tz-list" aria-label="Time zone ledger"></div>
+        <p class="tz-hint" id="tz-hint"></p>
+      </details>
+    </div>
+  </div>
+
+  <div class="masthead">
+    <div class="ear ear-l">
+      <p><span class="cap" data-zh="刊行缘起">By Authority</span><span data-zh="为刚体、接触与约束的精确研究而刊行。">Published for the exacting study of rigid bodies, contacts and constraints.</span></p>
+      <p><span data-zh="第一卷 · 每页一先令">Volume I · One shilling the sheet.</span></p>
+    </div>
+    <div class="masthead-centre">
+      <p class="est" data-zh="确定性动力学学报">A Journal of Deterministic Dynamics</p>
+      <a class="wordmark" href="index.html" aria-label="Moonphys front page">
+        <img class="logo-mark" src="assets/logo.svg" alt="" width="96" height="96">
+        <span class="wordmark-text">Moonphys</span>
+      </a>
+      <p class="subtitle" data-zh="刚体、接触与连续碰撞学报">The Journal of Rigid Bodies, Contacts &amp; Continuous Collisions</p>
+    </div>
+    <div class="ear ear-r">
+      <p><span class="cap" data-zh="印制四版">Printed Upon Four Presses</span><span data-zh="wasm · wasm-gc · js · native">wasm · wasm-gc · js · native</span></p>
+      <p><span data-zh="无需任何 GPU 铜版">No copper plate of GPU required.</span></p>
+    </div>
+  </div>
+
+  <nav class="index-bar" aria-label="Sections">
+    <a href="index.html" data-zh="首页">Front Page</a><span class="orn" aria-hidden="true">◆</span><a href="guide.html" aria-current="page" data-zh="指南">Dispatches</a><span class="orn" aria-hidden="true">◆</span><a href="api.html" data-zh="参考">Reference</a><span class="orn" aria-hidden="true">◆</span><a href="demo.html" data-zh="实验室">Laboratory</a>
+    <span class="orn" aria-hidden="true">◆</span>
+    <a class="gh-link" href="https://github.com/moonbitstack/moonphys" data-zh="代码仓库"><svg viewBox='0 0 16 16' aria-hidden='true'><path fill='currentColor' d='M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z'/></svg><span data-zh="代码仓库">Repository</span></a>
+  </nav>
+</header>
+<main class="sheet">
+<div class="page-headline">
+  <p class="kicker" data-zh="第 2 号急件 · 实地手册">Dispatch No. 2 · The Field Manual</p>
+  <h1 data-zh="从第一只球到逐位确定">From the first ball to bit-exact certainty</h1>
+  <p class="standfirst" data-zh="九节递进式札记，走遍 moonphys 的二维与三维能力。每段代码都可编译，每份输出都来自本仓在原生后端上的实跑。">Nine progressive notes that walk the whole of moonphys in two and three dimensions. Every block compiles, and every output comes from a real native run of this repository.</p>
+</div>
+
+<div class="guide-layout">
+  <aside class="guide-index" aria-label="Contents">
+    <div class="gi-head" data-zh="手册目录">Contents of the Manual</div>
+    <ol>
+      <li><a href="#install" data-zh="备好印刷机">Making the Press Ready</a></li>
+      <li><a href="#world" data-zh="安放第一座世界">Setting the First World</a></li>
+      <li><a href="#materials" data-zh="材质与弹性">Materials &amp; Contact</a></li>
+      <li><a href="#broadphase" data-zh="亲手调用宽相">Broad Phase by Hand</a></li>
+      <li><a href="#joints" data-zh="距离关节">Distance Joints</a></li>
+      <li><a href="#ccd" data-zh="扫掠碰撞">Swept Collisions</a></li>
+      <li><a href="#space3d" data-zh="进入三维">Into Three Dimensions</a></li>
+      <li><a href="#parallel" data-zh="并行而逐位一致">Parallel without Surprises</a></li>
+      <li><a href="#receipt" data-zh="回滚收据">The Rollback Receipt</a></li>
+    </ol>
+    <p class="gi-foot" data-zh="本页所有 MoonBit 片段都由 scripts/check_snippets.py 在 CI 中编译；所有输出由 src/examples/02-guide-tour 实跑产生。">Every MoonBit block on this page is compiled by scripts/check_snippets.py in CI; every output was produced by running src/examples/02-guide-tour.</p>
+  </aside>
+
+  <article class="guide-body">
+    <section class="dispatch" id="install">
+      <p class="dispatch-no">Article I</p>
+      <h2 data-zh="备好印刷机">Making the Press Ready</h2>
+      <p data-zh="模块发布在 mooncakes.io，加入依赖只需要一条命令。它依赖同组织的 moonmath、moonvec、moonstl 与 moonsync，不含任何 GPU 或社区包。">The module lives on mooncakes.io; one command adds it. It draws only on moonmath, moonvec, moonstl and moonsync from the same organisation, with no GPU or community package.</p>
+      <div class="codeplate">
+        <div class="plate-cap"><span>Add the dependency</span><span class="lang">shell</span></div>
+        <pre class="scroll" data-lang="sh">moon add moonbitstack/moonphys</pre>
+      </div>
+      <p data-zh="五个包各有其职：根包给出一站式构造器，spec 放形状、材质与宽相契约，p2d 是二维刚体世界，p3d 是三维世界与判定，laws 是供 moon prove 使用的形式化引理。">Five packages divide the work: the root package offers one-call constructors, spec holds shapes, materials and the broad-phase contracts, p2d is the 2D world, p3d is the 3D world and predicates, and laws carries formal lemmas for moon prove.</p>
+      <ul>
+        <li><code>@moonphys</code> — <span data-zh="world2d、world3d 与 new_material">world2d, world3d and new_material</span></li>
+        <li><code>@spec</code> — <span data-zh="Shape2D / Shape3D、Material、BodyKind、Contact 与宽相 trait">Shape2D / Shape3D, Material, BodyKind, Contact and broad-phase traits</span></li>
+        <li><code>@p2d</code> — <span data-zh="World2D、Body2D、DistanceJoint2D、toi_circle_circle 与并行入口">World2D, Body2D, DistanceJoint2D, toi_circle_circle and parallel entry points</span></li>
+        <li><code>@p3d</code> — <span data-zh="World3D、Body3D、gjk_sphere_box 与 raycast_sphere">World3D, Body3D, gjk_sphere_box and raycast_sphere</span></li>
+        <li><code>@laws</code> — <span data-zh="区间、穿透、恢复系数与动量的证明引理">proof lemmas for intervals, penetration, restitution and momentum</span></li>
+      </ul>
+    </section>
+
+    <section class="dispatch" id="world">
+      <p class="dispatch-no">Article II</p>
+      <h2 data-zh="安放第一座世界">Setting the First World</h2>
+      <p data-zh="先建一座二维世界，重力默认沿 −y 为 −9.80665。加一块作为地面的静态盒，再加一只离地三单位的动态球。add_body 返回刚体下标，之后都靠它取回刚体。">Build a 2D world first; gravity defaults to −9.80665 along −y. Add a static box as the floor, then a dynamic ball three units up. add_body returns the body index that you use afterwards.</p>
+      <div class="codeplate">
+  <div class="plate-cap"><span>Worlds, a floor and a ball</span><span class="lang">mbt · Listing 1</span></div>
+  <pre class="scroll" data-lang="mbt">let world = @moonphys.world2d(gx=0.0, gy=-9.80665)
+let ground = @p2d.Body2D::static_body(0.0, -0.5, @spec.Shape2D::Box2(6.0, 0.5))
+let ball = @p2d.Body2D::dynamic(0.0, 3.0, 1.0, @spec.Shape2D::Circle(0.5))
+let ground_id = world.add_body(ground)
+let ball_id = world.add_body(ball)</pre>
+</div>
+      <p data-zh="循环推进 120 个 1/60 秒的固定步。球落在地面上反弹，位置与速度稳定停在合理的数值，state_hash 把这套状态压成 FNV-1a 的 64 位收据。">Step 120 fixed 1/60 second ticks. The ball lands, rebounds and settles into a sensible position and velocity, and state_hash seals the whole state into a 64-bit FNV-1a receipt.</p>
+      <div class="codeplate">
+  <div class="plate-cap"><span>Two seconds of fixed steps</span><span class="lang">mbt · Listing 2</span></div>
+  <pre class="scroll" data-lang="mbt">for _i = 0; _i &lt; 120; _i = _i + 1 {
+  world.step(1.0 / 60.0)
+}
+assert_eq(ground_id, 0)
+assert_eq(ball_id, 1)
+let hash = world.state_hash()</pre>
+<pre class="output scroll" data-lang="text">ground_id = 0 · ball_id = 1
+ball.y = 0.5593137702222222
+ball.vy = -0.12258312500000113
+state_hash = 6749732189430291683</pre>
+</div>
+      <div class="note"><span class="note-label" data-zh="刚体种类">Body kinds</span><span data-zh="Static 逆质量为 0，从不移动；Dynamic 受重力、冲量与位置修正影响；Kinematic 保留速度但不吃重力。质量非正的动态体按无限质量处理，逆质量记为 0。">Static bodies have inverse mass 0 and never move; Dynamic bodies take gravity, impulses and positional correction; Kinematic bodies keep their velocity but ignore gravity. A dynamic body with non-positive mass is stored with inverse mass 0.</span></div>
+    </section>
+
+    <section class="dispatch" id="materials">
+      <p class="dispatch-no">Article III</p>
+      <h2 data-zh="材质与接触">Materials &amp; Contact</h2>
+      <p data-zh="每个刚体随身携带材质：默认恢复系数 0.5、摩擦 0.3。碰撞时取两材质中较大的恢复系数，法向冲量只作用于相互接近的接触；位置修正按 0.8 的比例把重叠推开。两只速度交换的等质量圆最能说明问题。">Every body carries its own material: default restitution 0.5 and friction 0.3. A collision uses the larger restitution of the two, the normal impulse acts only on closing contacts, and positional correction separates overlap at 0.8. Two equal circles exchanging velocity show it best.</p>
+      <div class="codeplate">
+  <div class="plate-cap"><span>An elastic exchange at restitution 1.0</span><span class="lang">mbt · Listing 3</span></div>
+  <pre class="scroll" data-lang="mbt">let yard = @moonphys.world2d(gx=0.0, gy=0.0)
+let elastic = @moonphys.new_material(restitution=1.0, friction=0.0)
+let striker = @p2d.Body2D::dynamic(0.0, 0.0, 1.0, @spec.Shape2D::Circle(0.5), material=elastic)
+striker.vx = 2.0
+let target = @p2d.Body2D::dynamic(0.95, 0.0, 1.0, @spec.Shape2D::Circle(0.5), material=elastic)
+let striker_id = yard.add_body(striker)
+let target_id = yard.add_body(target)
+yard.step(1.0 / 60.0)
+assert_eq(yard.bodies[striker_id].vx, 0.0)
+assert_eq(yard.bodies[target_id].vx, 2.0)</pre>
+<pre class="output scroll" data-lang="text">striker.vx = 0 · target.vx = 2</pre>
+</div>
+      <p data-zh="材质记录本身也可以直接构造；摩擦字段随刚体保存，供上层扩展自己的接触规则。">Materials can also be built directly; the friction field travels with the body for callers that layer their own contact rules on top.</p>
+    </section>
+
+    <section class="dispatch" id="broadphase">
+      <p class="dispatch-no">Article IV</p>
+      <h2 data-zh="亲手调用宽相">Broad Phase by Hand</h2>
+      <p data-zh="宽相契约是两个开放 trait：BroadPhase2 与 BroadPhase3。内置实现把每个包围盒塞进 moonmath/spatial 的 Bvh2 或 Bvh3，再逐个查询，返回去重后的下标对（保证 i &lt; j）。">The broad-phase contract is two open traits: BroadPhase2 and BroadPhase3. The built-in implementation loads every AABB into the Bvh2 or Bvh3 from moonmath/spatial and queries each one, returning deduplicated index pairs with i &lt; j.</p>
+      <div class="codeplate">
+  <div class="plate-cap"><span>Three AABBs, one overlapping pair</span><span class="lang">mbt · Listing 4</span></div>
+  <pre class="scroll" data-lang="mbt">let boxes = [
+  @moonmath.Aabb2::new(@moonmath.Vec2::new(0.0, 0.0), @moonmath.Vec2::new(2.0, 2.0)),
+  @moonmath.Aabb2::new(@moonmath.Vec2::new(1.0, 1.0), @moonmath.Vec2::new(3.0, 3.0)),
+  @moonmath.Aabb2::new(@moonmath.Vec2::new(8.0, 8.0), @moonmath.Vec2::new(9.0, 9.0)),
+]
+let broad = @spec.BvhBroadPhase2::new()
+let pairs = @spec.BroadPhase2::query_pairs(broad, boxes)
+assert_eq(pairs, [(0, 1)])</pre>
+<pre class="output scroll" data-lang="text">pairs = [(0, 1)]</pre>
+</div>
+      <p data-zh="想换成自己的空间划分？实现 BroadPhase2 并在 trait 对象上调用 query_pairs 即可，世界求解器的其余部分不必改动。">Prefer another spatial partition? Implement BroadPhase2 and call query_pairs through the trait; the rest of the world solver stays untouched.</p>
+    </section>
+
+    <section class="dispatch" id="joints">
+      <p class="dispatch-no">Article V</p>
+      <h2 data-zh="距离关节">Distance Joints</h2>
+      <p data-zh="距离关节把两个刚体拉向给定静止长度。每一步按刚度计算误差并按逆质量分配修正；固定锚点逆质量为 0，因此纹丝不动。下面把摆锤放在静止长度的两倍处，以 0.5 的刚度走一步。">A distance joint pulls two bodies toward a rest length. Each step scales the error by stiffness and splits the correction by inverse mass; a static anchor has inverse mass 0 and stays put. Here a bob starts at twice the rest length and takes one step at stiffness 0.5.</p>
+      <div class="codeplate">
+  <div class="plate-cap"><span>A half-stiff correction moves the bob to 1.5</span><span class="lang">mbt · Listing 5</span></div>
+  <pre class="scroll" data-lang="mbt">let pendulum = @moonphys.world2d(gx=0.0, gy=0.0)
+let pin = pendulum.add_body(@p2d.Body2D::static_body(0.0, 0.0, @spec.Shape2D::Circle(0.1)))
+let bob = pendulum.add_body(@p2d.Body2D::dynamic(2.0, 0.0, 1.0, @spec.Shape2D::Circle(0.2)))
+pendulum.add_distance_joint(pin, bob, 1.0, stiffness=0.5)
+pendulum.step(1.0 / 60.0)
+assert_eq(pendulum.bodies[bob].x, 1.5)</pre>
+<pre class="output scroll" data-lang="text">bob.x = 1.5</pre>
+</div>
+      <p data-zh="因为每个步长内不做多轮迭代，关节是柔性的：刚度 1.0 一步就能把刚体放到静止圆上，0.5 则每步走一半。">The joint is soft: with no inner iteration, stiffness 1.0 lands on the rest circle in one step while 0.5 covers half the error each step.</p>
+    </section>
+
+    <section class="dispatch" id="ccd">
+      <p class="dispatch-no">Article VI</p>
+      <h2 data-zh="扫掠碰撞">Swept Collisions</h2>
+      <p data-zh="高速物体可能在一个时间步内穿过彼此，离散检查会漏掉。toi_circle_circle 把两圆在步内的相对位移写进二次方程，返回 [0, 1] 中的最早撞击比例。">A fast body can tunnel through another inside a single step, which discrete checks miss. toi_circle_circle writes the relative motion of two circles into a quadratic and returns the earliest impact fraction in [0, 1].</p>
+      <div class="codeplate">
+  <div class="plate-cap"><span>A sweeping circle finds its moment; a receding pair does not</span><span class="lang">mbt · Listing 6</span></div>
+  <pre class="scroll" data-lang="mbt">let hit = @p2d.toi_circle_circle(0.0, 0.0, 10.0, 0.0, 0.5, 2.0, 0.0, 0.0, 0.0, 0.5, 0.2)
+let miss = @p2d.toi_circle_circle(0.0, 0.0, -5.0, 0.0, 0.5, 3.0, 0.0, 5.0, 0.0, 0.5, 1.0)
+assert_eq(hit, Some(0.5))
+assert_eq(miss, None)</pre>
+<pre class="output scroll" data-lang="text">hit = Some(0.5)
+miss = None</pre>
+</div>
+      <p data-zh="起点已经重叠时结果是 Some(0.0)；彼此背离、平行或步内无法触及都返回 None。">When the circles already overlap the answer is Some(0.0); separating, parallel or out-of-reach motion returns None.</p>
+    </section>
+
+    <section class="dispatch" id="space3d">
+      <p class="dispatch-no">Article VII</p>
+      <h2 data-zh="进入三维">Into Three Dimensions</h2>
+      <p data-zh="World3D 与二维世界同样按固定步推进球与盒。两只相向的等质量球（恢复系数 0.5）在一个步内交换速度：入射者变为 0.5，被撞者变为 1.5。另有两个独立判定：gjk_sphere_box 检查球与盒是否重叠（相切也算），raycast_sphere 返回射线到球面的最近距离。">World3D steps spheres and boxes on a fixed tick just like 2D. Two equal spheres at restitution 0.5 exchange velocity within one step: the striker slows to 0.5 and the target takes 1.5. Two standalone predicates complete the room: gjk_sphere_box tests sphere–box overlap (touching counts), and raycast_sphere returns the nearest ray–sphere hit distance.</p>
+      <div class="codeplate">
+  <div class="plate-cap"><span>Spheres, a box predicate and a ray</span><span class="lang">mbt · Listing 7</span></div>
+  <pre class="scroll" data-lang="mbt">let space = @moonphys.world3d(gx=0.0, gy=0.0, gz=0.0)
+let body_a = @p3d.Body3D::dynamic(0.0, 0.0, 0.0, 1.0, @spec.Shape3D::Sphere(0.5))
+let body_b = @p3d.Body3D::dynamic(0.95, 0.0, 0.0, 1.0, @spec.Shape3D::Sphere(0.5))
+body_a.vx = 2.0
+let id_a = space.add_body(body_a)
+let id_b = space.add_body(body_b)
+space.step(1.0 / 60.0)
+assert_eq(space.bodies[id_a].vx, 0.5)
+assert_eq(space.bodies[id_b].vx, 1.5)
+let overlap = @p3d.gjk_sphere_box(2.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0)
+let ray = @p3d.raycast_sphere(0.0, 0.0, -5.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0)</pre>
+<pre class="output scroll" data-lang="text">a.vx = 0.5 · b.vx = 1.5
+overlap = true
+ray = Some(4)</pre>
+</div>
+      <div class="note"><span class="note-label" data-zh="射线约定">Ray convention</span><span data-zh="raycast_sphere 的起点若已在球内直接返回 Some(0.0)；射线背离球体或擦不到球面则返回 None。法线始终从接触对的前一个刚体指向后一个。">raycast_sphere returns Some(0.0) when the origin already lies inside the sphere; a ray pointing away or missing returns None. Contact normals always point from the first body of the pair to the second.</span></div>
+    </section>
+
+    <section class="dispatch" id="parallel">
+      <p class="dispatch-no">Article VIII</p>
+      <h2 data-zh="并行而逐位一致">Parallel without Surprises</h2>
+      <p data-zh="integrate_parallel 用 par_for 分摊刚体积分，可指定 Static、Guided 或 WorkStealing 调度与颗粒度；kinetic_energy_det 用 par_reduce_det 做确定性归约。与串行实现逐位比较哈希，再在 1、4、8 个工作线程下计算总能。">integrate_parallel splits body integration through par_for, accepting Static, Guided or WorkStealing schedules and a grain size; kinetic_energy_det reduces deterministically through par_reduce_det. Compare the hash against a serial loop, then compute total energy at 1, 4 and 8 workers.</p>
+      <div class="codeplate">
+  <div class="plate-cap"><span>Thirty-two bodies, one deterministic hash</span><span class="lang">mbt · Listing 8</span></div>
+  <pre class="scroll" data-lang="mbt">let fleet = @moonphys.world2d(gx=0.5, gy=-9.8)
+for i in 0..&lt;32 {
+  ignore(fleet.add_body(@p2d.Body2D::dynamic(i.to_double(), 0.0, (i % 4 + 1).to_double(), @spec.Shape2D::Circle(0.5))))
+}
+let serial = @moonphys.world2d(gx=0.5, gy=-9.8)
+for i in 0..&lt;32 {
+  ignore(serial.add_body(@p2d.Body2D::dynamic(i.to_double(), 0.0, (i % 4 + 1).to_double(), @spec.Shape2D::Circle(0.5))))
+}
+for body in serial.bodies {
+  body.vx += 0.5 * 0.016
+  body.vy += -9.8 * 0.016
+  body.x += body.vx * 0.016
+  body.y += body.vy * 0.016
+}
+fleet.integrate_parallel(0.016, schedule=@par.ParSchedule::WorkStealing, grain=4)
+let parallel_match = fleet.state_hash() == serial.state_hash()
+let energy = fleet.kinetic_energy_det(workers=4)</pre>
+<pre class="output scroll" data-lang="text">parallel_match = true
+energy = 0.9860096000000003</pre>
+</div>
+      <p data-zh="World3D 同样提供 integrate_parallel 与 kinetic_energy_det，语义与二维一致。">World3D offers the same integrate_parallel and kinetic_energy_det with identical semantics.</p>
+    </section>
+
+    <section class="dispatch" id="receipt">
+      <p class="dispatch-no">Article IX</p>
+      <h2 data-zh="回滚收据">The Rollback Receipt</h2>
+      <p data-zh="state_hash 按刚体次序把 x、y、vx、vy 的比特逐个喂进 FNV-1a，得到一枚 UInt64。它不依赖时间、线程或目标后端，所以同名世界的哈希必然相同，任一比特不同则必然不同。">state_hash feeds the bits of every body's x, y, vx and vy in order into FNV-1a and returns a UInt64. It depends on no clock, thread or backend, so equal worlds hash equal and any differing bit differs.</p>
+      <div class="codeplate">
+  <div class="plate-cap"><span>Equal worlds, equal receipts</span><span class="lang">mbt · Listing 9</span></div>
+  <pre class="scroll" data-lang="mbt">let receipt_a = @moonphys.world2d(gx=0.0, gy=0.0)
+let receipt_b = @moonphys.world2d(gx=0.0, gy=0.0)
+let receipt_c = @moonphys.world2d(gx=0.0, gy=0.0)
+let _ = receipt_a.add_body(@p2d.Body2D::dynamic(0.0, 0.0, 1.0, @spec.Shape2D::Circle(0.5)))
+let _ = receipt_b.add_body(@p2d.Body2D::dynamic(0.0, 0.0, 1.0, @spec.Shape2D::Circle(0.5)))
+let _ = receipt_c.add_body(@p2d.Body2D::dynamic(1.0, 0.0, 1.0, @spec.Shape2D::Circle(0.5)))
+assert_eq(receipt_a.state_hash(), receipt_b.state_hash())
+assert_true(receipt_a.state_hash() != receipt_c.state_hash())</pre>
+<pre class="output scroll" data-lang="text">receipt_a.state_hash() = 5558979605539197941
+receipt_a == receipt_b → true
+receipt_a == receipt_c → false</pre>
+</div>
+      <p data-zh="回滚框架只需保存每步输入；重放后比对哈希，就能确认状态完全复现。下一站可去实验台，或翻到完整 API 参考。">A rollback frame only needs to keep each step's inputs; replay and compare the hash to confirm exact reproduction. Next stop: the laboratory, or the full API reference.</p>
+      <div class="cta-row">
+        <a class="btn-stamp solid" href="demo.html"><span data-zh="进入实验台">Enter the Laboratory</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn-stamp" href="api.html"><span data-zh="查阅 API 参考">Consult the Reference</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h2 data-zh="刊记">Colophon</h2>
+      <p data-zh="Moonphys 是一个以纯 MoonBit 写就的确定性二维与三维碰撞检测及刚体物理引擎。宽相复用 moonmath/spatial 的 BVH，窄相处理圆、盒、球与接触法线，扫掠碰撞给出精确撞击时刻，距离关节与并行积分让结果跨后端逐位一致。">Moonphys is a deterministic 2D and 3D collision detection and rigid-body physics engine written in pure MoonBit. The broad phase reuses the BVH from moonmath/spatial, the narrow phase resolves circles, boxes, spheres and contact normals, swept CCD returns exact times of impact, and distance joints plus parallel integration keep every backend bit-identical.</p>
+    </div>
+    <div class="foot-col">
+      <h2 data-zh="目录">Contents</h2>
+      <ul>
+        <li><a href="index.html" data-zh="首页">Front Page</a></li>
+        <li><a href="guide.html" data-zh="递进指南">Dispatches</a></li>
+        <li><a href="api.html" data-zh="API 参考">Reference</a></li>
+        <li><a href="demo.html" data-zh="交互实验台">The Laboratory</a></li>
+        <li><a href="https://github.com/moonbitstack/moonphys" data-zh="源码与许可">Source &amp; Licence</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2 data-zh="发行">The Press</h2>
+      <ul>
+        <li><a href="https://mooncakes.io/docs/moonbitstack/moonphys">mooncakes.io/docs/moonbitstack/moonphys</a></li>
+        <li><a href="https://github.com/moonbitstack/moonphys">github.com/moonbitstack/moonphys</a></li>
+        <li data-zh="Apache-2.0 许可证">Apache-2.0 licence</li>
+      </ul>
+    </div>
+  </div>
+  <div class="colophon">
+    <span data-zh="字体：Playfair Display · Old Standard TT · IM Fell English SC · Courier Prime">Set in Playfair Display, Old Standard TT, IM Fell English SC &amp; Courier Prime</span>
+    <span data-zh="Moonbitstack 印刷所承印 · 第一卷">Printed at the Moonbitstack Press · Volume I</span>
+  </div>
+</footer>
+</body>
+</html>

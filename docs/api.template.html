@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2096%2096'%3E%3Cpath%20d='M7%209L38%2024L22%2030Z'%20fill='%2523b63e27'/%3E%3Cpath%20d='M89%2087L58%2072L74%2066Z'%20fill='%2523bc8d3e'/%3E%3Ccircle%20cx='37'%20cy='37'%20r='14'%20fill='%2523b63e27'/%3E%3Ccircle%20cx='59'%20cy='59'%20r='14'%20fill='%2523bc8d3e'/%3E%3Cpath%20d='M48%2042.6L50.2%2046.1L53.7%2048L50.2%2049.9L48%2053.4L45.8%2049.9L42.3%2048L45.8%2046.1Z'%20fill='%2523b43c26'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference — Moonphys API</title>
+<meta name="description" content="Complete API reference for moonphys: root package, spec, p2d, p3d and laws, generated from the interface files and doc comments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IM+Fell+English+SC&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="strip">
+    <div class="strip-left">
+      <span>Vol. I — No.  3</span>
+      <span class="orn-star" aria-hidden="true">◆</span>
+      <span class="dateline" id="dateline">London</span>
+    </div>
+    <div class="strip-right">
+      <div class="lang-switch" role="group" aria-label="Edition language">
+        <button type="button" class="stamp" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="stamp" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <div class="impression" role="group" aria-label="Impression">
+        <span class="imp-label" data-zh="印次">Impression</span>
+        <button type="button" class="stamp" data-impression="system" aria-pressed="true" data-zh="随境">System</button>
+        <button type="button" class="stamp" data-impression="light" aria-pressed="false" data-zh="白昼">Daylight</button>
+        <button type="button" class="stamp" data-impression="dark" aria-pressed="false" data-zh="夜灯">Candlelight</button>
+        <button type="button" class="stamp" data-impression="scheduled" aria-pressed="false" data-zh="定时">Scheduled</button>
+      </div>
+      <details class="tz-menu" id="tz-menu">
+        <summary aria-label="Time zone"><span id="tz-current">Europe/London</span></summary>
+        <div class="tz-panel scroll" id="tz-list" aria-label="Time zone ledger"></div>
+        <p class="tz-hint" id="tz-hint"></p>
+      </details>
+    </div>
+  </div>
+
+  <div class="masthead">
+    <div class="ear ear-l">
+      <p><span class="cap" data-zh="刊行缘起">By Authority</span><span data-zh="为刚体、接触与约束的精确研究而刊行。">Published for the exacting study of rigid bodies, contacts and constraints.</span></p>
+      <p><span data-zh="第一卷 · 每页一先令">Volume I · One shilling the sheet.</span></p>
+    </div>
+    <div class="masthead-centre">
+      <p class="est" data-zh="确定性动力学学报">A Journal of Deterministic Dynamics</p>
+      <a class="wordmark" href="index.html" aria-label="Moonphys front page">
+        <img class="logo-mark" src="assets/logo.svg" alt="" width="96" height="96">
+        <span class="wordmark-text">Moonphys</span>
+      </a>
+      <p class="subtitle" data-zh="刚体、接触与连续碰撞学报">The Journal of Rigid Bodies, Contacts &amp; Continuous Collisions</p>
+    </div>
+    <div class="ear ear-r">
+      <p><span class="cap" data-zh="印制四版">Printed Upon Four Presses</span><span data-zh="wasm · wasm-gc · js · native">wasm · wasm-gc · js · native</span></p>
+      <p><span data-zh="无需任何 GPU 铜版">No copper plate of GPU required.</span></p>
+    </div>
+  </div>
+
+  <nav class="index-bar" aria-label="Sections">
+    <a href="index.html" data-zh="首页">Front Page</a><span class="orn" aria-hidden="true">◆</span><a href="guide.html" data-zh="指南">Dispatches</a><span class="orn" aria-hidden="true">◆</span><a href="api.html" aria-current="page" data-zh="参考">Reference</a><span class="orn" aria-hidden="true">◆</span><a href="demo.html" data-zh="实验室">Laboratory</a>
+    <span class="orn" aria-hidden="true">◆</span>
+    <a class="gh-link" href="https://github.com/moonbitstack/moonphys" data-zh="代码仓库"><svg viewBox='0 0 16 16' aria-hidden='true'><path fill='currentColor' d='M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z'/></svg><span data-zh="代码仓库">Repository</span></a>
+  </nav>
+</header>
+<main class="sheet">
+<div class="api-intro">
+  <div>
+    <p class="kicker" data-zh="参考 · 全文类目">Reference · The Full Catalogue</p>
+    <h1 data-zh="条目索引">An Index of Entries</h1>
+    <p data-zh="本页由 scripts/gen_api.py 从各包的 pkg.generated.mbti 与源码文档注释自动排印。界面脚本文档里的每个公开项都在此列出；CI 重跑脚本后若页面有差异即拒绝部署。">This page is typeset by scripts/gen_api.py from each package's pkg.generated.mbti and the doc comments in the sources. Every public item in the interface files is listed here; CI reruns the script and refuses to deploy if the page differs.</p>
+  </div>
+  <div class="api-search">
+    <label for="api-filter" data-zh="检索">Search</label>
+    <input id="api-filter" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. World2D, toi, raycast" aria-label="Filter reference entries">
+  </div>
+</div>
+<div class="api-layout">
+  <aside class="api-index scroll" aria-label="Reference index">
+    <h2 data-zh="类目">Packages &amp; Entries</h2>
+    <ul>
+<!-- nav -->
+    </ul>
+  </aside>
+  <div class="api-body" id="api-body">
+    <p class="api-empty" data-zh="没有条目匹配这次查询。">No entry matches this enquiry.</p>
+<!-- body -->
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h2 data-zh="刊记">Colophon</h2>
+      <p data-zh="Moonphys 是一个以纯 MoonBit 写就的确定性二维与三维碰撞检测及刚体物理引擎。宽相复用 moonmath/spatial 的 BVH，窄相处理圆、盒、球与接触法线，扫掠碰撞给出精确撞击时刻，距离关节与并行积分让结果跨后端逐位一致。">Moonphys is a deterministic 2D and 3D collision detection and rigid-body physics engine written in pure MoonBit. The broad phase reuses the BVH from moonmath/spatial, the narrow phase resolves circles, boxes, spheres and contact normals, swept CCD returns exact times of impact, and distance joints plus parallel integration keep every backend bit-identical.</p>
+    </div>
+    <div class="foot-col">
+      <h2 data-zh="目录">Contents</h2>
+      <ul>
+        <li><a href="index.html" data-zh="首页">Front Page</a></li>
+        <li><a href="guide.html" data-zh="递进指南">Dispatches</a></li>
+        <li><a href="api.html" data-zh="API 参考">Reference</a></li>
+        <li><a href="demo.html" data-zh="交互实验台">The Laboratory</a></li>
+        <li><a href="https://github.com/moonbitstack/moonphys" data-zh="源码与许可">Source &amp; Licence</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2 data-zh="发行">The Press</h2>
+      <ul>
+        <li><a href="https://mooncakes.io/docs/moonbitstack/moonphys">mooncakes.io/docs/moonbitstack/moonphys</a></li>
+        <li><a href="https://github.com/moonbitstack/moonphys">github.com/moonbitstack/moonphys</a></li>
+        <li data-zh="Apache-2.0 许可证">Apache-2.0 licence</li>
+      </ul>
+    </div>
+  </div>
+  <div class="colophon">
+    <span data-zh="字体：Playfair Display · Old Standard TT · IM Fell English SC · Courier Prime">Set in Playfair Display, Old Standard TT, IM Fell English SC &amp; Courier Prime</span>
+    <span data-zh="Moonbitstack 印刷所承印 · 第一卷">Printed at the Moonbitstack Press · Volume I</span>
+  </div>
+</footer>
+</body>
+</html>
