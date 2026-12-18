@@ -1,29 +1,29 @@
 /* ==========================================================================
    MOONPHYS — The Journal of Rigid Bodies, Contacts & Continuous Collisions
-   Light: cold morning newsprint, blue-black ink, steel engraving tone.
+   Light: cool-leaning morning newsprint, blue-black ink, steel engraving tone.
    Dark:  midnight pressroom, slate ground, frost-white ink, ice-blue accents.
    ========================================================================== */
 
 :root {
-  --paper: #dbe3e3;
-  --paper-hi: #eaf1f0;
-  --paper-lo: #c9d5d6;
-  --paper-deep: #b9c8ca;
-  --ink: #10191f;
-  --ink-soft: #30434b;
-  --ink-faint: #5c7078;
-  --rule: #152129;
-  --rule-soft: rgba(21, 33, 41, 0.4);
-  --hair: rgba(21, 33, 41, 0.18);
-  --accent: #1d5062;
-  --accent-2: #466672;
-  --accent-ink: #eaf1f0;
-  --code-bg: #d0dcdd;
-  --code-edge: rgba(21, 33, 41, 0.26);
-  --stamp-hover: rgba(29, 80, 98, 0.12);
-  --shadow: rgba(14, 30, 38, 0.26);
-  --noise-opacity: 0.44;
-  --halo: rgba(236, 244, 243, 0.6);
+  --paper: #e5e5dd;
+  --paper-hi: #eef0e7;
+  --paper-lo: #d6d8ce;
+  --paper-deep: #c9ccc0;
+  --ink: #1a1d1c;
+  --ink-soft: #3f4745;
+  --ink-faint: #6a736f;
+  --rule: #1c2422;
+  --rule-soft: rgba(28, 36, 34, 0.4);
+  --hair: rgba(28, 36, 34, 0.18);
+  --accent: #225a61;
+  --accent-2: #5d6a61;
+  --accent-ink: #eef0e7;
+  --code-bg: #d9dcd1;
+  --code-edge: rgba(28, 36, 34, 0.25);
+  --stamp-hover: rgba(34, 90, 97, 0.11);
+  --shadow: rgba(28, 34, 30, 0.25);
+  --noise-opacity: 0.42;
+  --halo: rgba(240, 241, 235, 0.6);
   color-scheme: light;
 }
 
@@ -541,7 +541,7 @@ a:hover {
 }
 
 :root[data-theme="dark"] .logo-mark {
-  filter: brightness(1.28) saturate(1.08);
+  filter: saturate(1.05) brightness(1.04);
 }
 
 .wordmark-text {
