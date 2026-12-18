@@ -10,6 +10,11 @@ fn clamp(v : Double, lo : Double, hi : Double) -> Double {
 }
 
 ///|
+/// A 2D rigid body: a circle or axis-aligned box with position, velocity,
+/// inverse mass, surface material and a `BodyKind`.
+///
+/// `inv_mass` is `1 / mass` for dynamic bodies and `0` for static bodies.
+/// `shape` and `material` travel with the body so the solver stays stateless.
 #derive(Eq, Debug)
 pub(all) struct Body2D {
   mut x : Double
@@ -23,6 +28,10 @@ pub(all) struct Body2D {
 }
 
 ///|
+/// Create a dynamic body with finite `mass`. A non-positive mass is treated as
+/// infinite (the body is stored with inverse mass `0`).
+///
+/// `material` defaults to `@spec.Material::default()`.
 pub fn Body2D::dynamic(
   x : Double,
   y : Double,
@@ -44,6 +53,10 @@ pub fn Body2D::dynamic(
 }
 
 ///|
+/// Create an immovable body with inverse mass `0`.
+///
+/// `material` defaults to `@spec.Material::default()` and still contributes
+/// restitution when another body hits it.
 pub fn Body2D::static_body(
   x : Double,
   y : Double,
@@ -81,6 +94,10 @@ fn body_aabb2(b : Body2D) -> @moonmath.Aabb2 {
 }
 
 ///|
+/// A soft distance joint between bodies `a` and `b`.
+///
+/// Each step moves the pair toward `rest_len` proportionally to `stiffness`;
+/// the correction is split by inverse mass so static anchors stay fixed.
 #derive(Eq, Debug)
 pub(all) struct DistanceJoint2D {
   a : Int32
@@ -90,6 +107,9 @@ pub(all) struct DistanceJoint2D {
 }
 
 ///|
+/// A deterministic 2D physics world: gravity, ordered bodies and joints.
+///
+/// Bodies are addressed by their index, which is returned by `add_body`.
 #derive(Eq, Debug)
 pub(all) struct World2D {
   gx : Double
@@ -99,11 +119,15 @@ pub(all) struct World2D {
 }
 
 ///|
+/// Create an empty world. Gravity defaults to earth gravity along `-y`
+/// (`0.0`, `-9.80665`).
 pub fn World2D::new(gx~ : Double = 0.0, gy~ : Double = -9.80665) -> World2D {
   { gx, gy, bodies: [], joints: [], }
 }
 
 ///|
+/// Append `body` and return its index. Indices are stable until the world is
+/// rebuilt.
 pub fn World2D::add_body(self : World2D, b : Body2D) -> Int32 {
   let id = self.bodies.length()
   self.bodies.push(b)
@@ -111,6 +135,8 @@ pub fn World2D::add_body(self : World2D, b : Body2D) -> Int32 {
 }
 
 ///|
+/// Add a distance joint between bodies `a` and `b` with rest length `rest_len`.
+/// `stiffness` defaults to `1.0`, a full correction each substep.
 pub fn World2D::add_distance_joint(
   self : World2D,
   a : Int32,
@@ -197,6 +223,12 @@ fn collide_2d(i : Int32, j : Int32, a : Body2D, b : Body2D) -> @spec.Contact2D? 
 }
 
 ///|
+/// Advance the world by one fixed timestep `dt`.
+///
+/// The step applies gravity to dynamic bodies, queries the `Bvh2` broad phase,
+/// resolves overlapping pairs with impulse response and positional correction,
+/// relaxes distance joints, and finally integrates positions. Kinematic bodies
+/// move by velocity without gravity; static bodies never move.
 pub fn World2D::step(self : World2D, dt : Double) -> Unit {
   // 1. Semi-implicit Euler velocity integration
   for b in self.bodies {
@@ -284,7 +316,11 @@ pub fn World2D::step(self : World2D, dt : Double) -> Unit {
 }
 
 ///|
-/// Swept circle-circle Continuous Collision Detection (TOI in [0, 1]).
+/// Swept circle-circle continuous collision detection.
+///
+/// Returns the time of impact in `[0, 1]` as a fraction of `dt`, `Some(0.0)`
+/// when the circles already overlap, and `None` when they never meet during
+/// the step.
 pub fn toi_circle_circle(
   x1 : Double,
   y1 : Double,
@@ -328,7 +364,10 @@ pub fn toi_circle_circle(
 }
 
 ///|
-/// Deterministic FNV-1a state hash across all body positions & velocities.
+/// Deterministic FNV-1a state hash across every body's position and velocity.
+///
+/// Two worlds that followed the same inputs produce the same `UInt64` on all
+/// targets, which makes rollback and replay verification cheap.
 pub fn World2D::state_hash(self : World2D) -> UInt64 {
   let mut h : UInt64 = 14695981039346656037UL
   let prime : UInt64 = 1099511628211UL

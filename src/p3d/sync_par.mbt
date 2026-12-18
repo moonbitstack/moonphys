@@ -1,5 +1,10 @@
 ///|
-/// Integrate all 3D body velocities and positions in parallel via `@par.par_for`.
+/// Integrate all 3D body velocities and positions in parallel via `par_for`.
+///
+/// The schedule is resolved by `@moonsync/par`; `schedule` defaults to
+/// `Static` and `grain` to `16` work items per chunk. Every dynamic body is
+/// updated exactly as the serial integration would update it, so the result
+/// is bit-identical across schedules and worker counts.
 pub fn World3D::integrate_parallel(
   self : World3D,
   dt : Double,
@@ -32,7 +37,11 @@ pub fn World3D::integrate_parallel(
 }
 
 ///|
-/// Compute total 3D kinetic energy deterministically across worker counts via `@par.par_reduce_det`.
+/// Compute total 3D kinetic energy deterministically across worker counts
+/// with `par_reduce_det`.
+///
+/// `workers` defaults to `4`. The reduction order is fixed by the parallel
+/// primitive, so every worker count returns the same bits.
 pub fn World3D::kinetic_energy_det(
   self : World3D,
   workers~ : Int32 = 4,

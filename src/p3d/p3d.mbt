@@ -10,6 +10,10 @@ fn clamp(v : Double, lo : Double, hi : Double) -> Double {
 }
 
 ///|
+/// A 3D rigid body: a sphere or axis-aligned box with position, velocity,
+/// inverse mass, surface material and a `BodyKind`.
+///
+/// `inv_mass` is `1 / mass` for dynamic bodies and `0` for static bodies.
 #derive(Eq, Debug)
 pub(all) struct Body3D {
   mut x : Double
@@ -25,6 +29,10 @@ pub(all) struct Body3D {
 }
 
 ///|
+/// Create a dynamic body with finite `mass`. A non-positive mass is treated as
+/// infinite (inverse mass `0`).
+///
+/// `material` defaults to `@spec.Material::default()`.
 pub fn Body3D::dynamic(
   x : Double,
   y : Double,
@@ -49,6 +57,10 @@ pub fn Body3D::dynamic(
 }
 
 ///|
+/// Create an immovable body with inverse mass `0`.
+///
+/// `material` defaults to `@spec.Material::default()` and still contributes
+/// restitution when another body hits it.
 pub fn Body3D::static_body(
   x : Double,
   y : Double,
@@ -91,6 +103,9 @@ fn body_aabb3(b : Body3D) -> @moonmath.Aabb3 {
 }
 
 ///|
+/// A deterministic 3D physics world: gravity and ordered bodies.
+///
+/// Bodies are addressed by their index, which is returned by `add_body`.
 #derive(Eq, Debug)
 pub(all) struct World3D {
   gx : Double
@@ -100,6 +115,8 @@ pub(all) struct World3D {
 }
 
 ///|
+/// Create an empty world. Gravity defaults to earth gravity along `-y`
+/// (`0.0`, `-9.80665`, `0.0`).
 pub fn World3D::new(
   gx~ : Double = 0.0,
   gy~ : Double = -9.80665,
@@ -109,6 +126,8 @@ pub fn World3D::new(
 }
 
 ///|
+/// Append `body` and return its index. Indices are stable until the world is
+/// rebuilt.
 pub fn World3D::add_body(self : World3D, b : Body3D) -> Int32 {
   let id = self.bodies.length()
   self.bodies.push(b)
@@ -173,6 +192,12 @@ fn collide_3d(i : Int32, j : Int32, a : Body3D, b : Body3D) -> @spec.Contact3D? 
 }
 
 ///|
+/// Advance the world by one fixed timestep `dt`.
+///
+/// The step applies gravity to dynamic bodies, queries the `Bvh3` broad phase,
+/// resolves sphere and sphere-box pairs with impulse response and positional
+/// correction, then integrates positions. Kinematic bodies move by velocity
+/// without gravity; static bodies never move.
 pub fn World3D::step(self : World3D, dt : Double) -> Unit {
   for b in self.bodies {
     match b.kind {
@@ -242,6 +267,10 @@ pub fn World3D::step(self : World3D, dt : Double) -> Unit {
 }
 
 ///|
+/// Intersection test between a sphere at `(sx, sy, sz)` with radius `r` and an
+/// axis-aligned box centred at `(bx, by, bz)` with half extents `(hw, hh, hd)`.
+///
+/// Returns `true` when the sphere overlaps or touches the box.
 pub fn gjk_sphere_box(
   sx : Double,
   sy : Double,
@@ -264,6 +293,11 @@ pub fn gjk_sphere_box(
 }
 
 ///|
+/// Cast a ray `(ox, oy, oz) + t * (dx, dy, dz)` against a sphere centred at
+/// `(cx, cy, cz)` with radius `r`.
+///
+/// Returns the distance `t` to the nearest hit, `Some(0.0)` when the origin is
+/// inside the sphere, and `None` when the ray misses.
 pub fn raycast_sphere(
   ox : Double,
   oy : Double,

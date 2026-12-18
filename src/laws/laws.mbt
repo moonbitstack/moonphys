@@ -1,4 +1,5 @@
 ///|
+/// A valid 1D interval has `min_v <= max_v`.
 pub fn law_aabb_ordered(
   min_v : Int32,
   max_v : Int32,
@@ -10,6 +11,7 @@ pub fn law_aabb_ordered(
 }
 
 ///|
+/// Penetration depth is never negative.
 pub fn law_penetration_nonneg(
   pen : Int32,
 ) -> Bool where {
@@ -20,6 +22,7 @@ pub fn law_penetration_nonneg(
 }
 
 ///|
+/// Restitution stays inside the closed interval `[0, 1]` once scaled by 1000.
 pub fn law_restitution_clamped(
   e : Int32,
 ) -> Bool where {
@@ -30,6 +33,7 @@ pub fn law_restitution_clamped(
 }
 
 ///|
+/// A two-body impulse exchange preserves total momentum.
 pub fn law_momentum_conserved(
   p1_before : Int32,
   p2_before : Int32,
@@ -43,6 +47,7 @@ pub fn law_momentum_conserved(
 }
 
 ///|
+/// Two overlapping intervals satisfy the symmetric overlap test.
 pub fn law_broadphase_overlap_sym(
   a_min : Int32,
   a_max : Int32,

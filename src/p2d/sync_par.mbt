@@ -1,5 +1,10 @@
 ///|
-/// Integrate all 2D body velocities and positions in parallel via `@par.par_for`.
+/// Integrate all 2D body velocities and positions in parallel via `par_for`.
+///
+/// The schedule is resolved by `@moonsync/par`; `schedule` defaults to
+/// `Static` and `grain` to `16` work items per chunk. Every dynamic body is
+/// updated exactly as the serial integration would update it, so the result
+/// is bit-identical across schedules and worker counts.
 pub fn World2D::integrate_parallel(
   self : World2D,
   dt : Double,

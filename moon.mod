@@ -8,6 +8,29 @@ repository = "https://github.com/moonbitstack/moonphys"
 
 license = "Apache-2.0"
 
+keywords = [
+  "physics",
+  "physics-engine",
+  "rigid-body",
+  "collision-detection",
+  "collision",
+  "2d",
+  "3d",
+  "deterministic",
+  "ccd",
+  "continuous-collision",
+  "broadphase",
+  "bvh",
+  "narrowphase",
+  "gjk",
+  "contact",
+  "impulse",
+  "joint",
+  "constraint",
+  "raycast",
+  "simulation",
+]
+
 description = "MoonBit moonphys library."
 
 source = "src"
