@@ -69,11 +69,16 @@ for name in PAGES:
         if not href.startswith("data:image/svg+xml,"):
             fail(f"{name}: favicon is not an svg data URI")
         else:
-            decoded = urllib.parse.unquote(href.split(",", 1)[1])
+            raw = href.split(",", 1)[1]
+            decoded = urllib.parse.unquote(raw)
+            if "#" in raw:
+                fail(f"{name}: favicon data URI has a raw '#' (it truncates to a fragment)")
             if "xmlns='http://www.w3.org/2000/svg'" not in decoded:
                 fail(f"{name}: favicon data URI must carry xmlns in single quotes")
             if '"' in decoded.split("xmlns=", 1)[1][:40]:
                 fail(f"{name}: favicon attributes must use single quotes")
+            if not decoded.startswith("<svg ") or not decoded.endswith("</svg>"):
+                fail(f"{name}: favicon data URI must decode to one complete svg document")
     if 'href="assets/site.css"' not in text:
         fail(f"{name}: does not link assets/site.css")
     if 'src="assets/site.js"' not in text:
