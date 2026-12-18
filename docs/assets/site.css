@@ -523,7 +523,6 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(6px, 1vw, 14px);
   text-decoration: none;
   color: var(--ink);
   line-height: 0.95;
@@ -531,17 +530,6 @@ a:hover {
 
 .wordmark:hover {
   color: var(--ink);
-}
-
-.logo-mark {
-  width: clamp(46px, 5.4vw, 76px);
-  height: auto;
-  flex: none;
-  filter: drop-shadow(0 1px 0 var(--halo));
-}
-
-:root[data-theme="dark"] .logo-mark {
-  filter: saturate(1.05) brightness(1.04);
 }
 
 .wordmark-text {
@@ -2202,9 +2190,6 @@ pre.sig {
   }
   .wordmark-text {
     font-size: clamp(2.35rem, 12vw, 3.4rem);
-  }
-  .logo-mark {
-    width: 44px;
   }
   .est::before,
   .est::after {
