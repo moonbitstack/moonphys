@@ -2288,3 +2288,381 @@ pre.sig {
     padding: 0;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Showcase page: Proceedings cover (option B)
+   -------------------------------------------------------------------------- */
+
+.proceedings {
+  width: min(1080px, 100%);
+  margin: 26px auto 8px;
+  padding: clamp(20px, 3.4vw, 44px) clamp(16px, 3.4vw, 46px) clamp(18px, 2.8vw, 32px);
+  border: 1px solid var(--rule);
+  outline: 1px solid var(--rule);
+  outline-offset: 5px;
+  background: color-mix(in srgb, var(--paper-hi) 52%, transparent);
+  text-align: center;
+  box-shadow: 8px 8px 0 var(--shadow);
+}
+
+.proc-vol {
+  margin: 0 0 10px;
+  font-family: "IM Fell English SC", "Old Standard TT", serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.proc-title {
+  margin: 0 0 10px;
+  font-family: "Playfair Display", "Old Standard TT", Georgia, "Songti SC", "SimSun", serif;
+  font-weight: 900;
+  font-size: clamp(2.3rem, 5.2vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.proc-title em {
+  display: block;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.86em;
+  line-height: 1.08;
+  margin-top: 2px;
+}
+
+.proc-sub {
+  max-width: 720px;
+  margin: 0 auto 8px;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+  line-height: 1.5;
+}
+
+.proc-orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 10px auto 12px;
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
+.proc-orn::before,
+.proc-orn::after {
+  content: "";
+  width: 92px;
+  height: 1px;
+  background: var(--rule-soft);
+}
+
+.proc-plate {
+  margin: 0 auto 14px;
+  padding: 10px 0 8px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.proc-plate .lab-tabs {
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.proc-plate .lab-frame {
+  margin: 4px auto;
+  text-align: left;
+}
+
+.proc-plate .plate-caption {
+  margin-top: 8px;
+}
+
+.proc-lab {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr);
+  gap: 0;
+  text-align: left;
+  border-top: 0;
+  padding-top: 2px;
+  align-items: start;
+  margin-bottom: 4px;
+}
+
+.proc-lab .lab-stage {
+  min-width: 0;
+  padding-right: clamp(14px, 2.4vw, 26px);
+  border-right: 1px solid var(--rule-soft);
+}
+
+.proc-lab .lab-side {
+  min-width: 0;
+  padding-left: clamp(14px, 2.4vw, 26px);
+}
+
+.proc-lab .control-board {
+  margin-bottom: 10px;
+}
+
+.proc-lab .lab-side .readout {
+  margin-top: 2px;
+  margin-bottom: 12px;
+}
+
+.proc-lab .note {
+  margin: 10px 0 8px;
+}
+
+.proc-lab .small-note {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   API page: Evening Edition (option C)
+   -------------------------------------------------------------------------- */
+
+.api-eve {
+  padding-bottom: 10px;
+}
+
+.api-eve-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.62fr);
+  gap: 14px 30px;
+  align-items: end;
+  padding: 16px 0 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.api-eve-head .kicker {
+  margin-bottom: 3px;
+}
+
+.api-eve-head h1 {
+  margin: 0;
+  font-family: "Playfair Display", "Old Standard TT", Georgia, "Songti SC", "SimSun", serif;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 5.8vw, 5.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+
+.api-eve-head h1 em {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.api-eve-head .eve-lede {
+  margin: 0;
+  padding-bottom: 7px;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+  line-height: 1.5;
+}
+
+.eve-search {
+  margin: 0 0 10px;
+  padding: 4px 2px 6px;
+  border-bottom: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+
+.eve-search input {
+  flex: 1 1 220px;
+  width: auto;
+}
+
+.api-count {
+  margin-left: auto;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.eve-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.eve-strip article {
+  min-width: 0;
+  padding: 10px 14px;
+  border-right: 1px solid var(--rule-soft);
+}
+
+.eve-strip article:first-child {
+  padding-left: 0;
+}
+
+.eve-strip article:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.eve-strip h4 {
+  margin: 0 0 4px;
+  font-family: "IM Fell English SC", "Old Standard TT", serif;
+  font-weight: 400;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.eve-strip h4 a {
+  text-decoration: none;
+}
+
+.eve-strip p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.eve-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(220px, 0.62fr);
+  gap: 0;
+  align-items: start;
+}
+
+.api-eve-grid .eve-main {
+  min-width: 0;
+  padding: 14px 22px 14px 0;
+  border-right: 1px solid var(--rule-soft);
+}
+
+.api-eve-grid .eve-side {
+  min-width: 0;
+  padding: 14px 0 14px 18px;
+}
+
+.api-eve .api-index {
+  position: sticky;
+  top: 14px;
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.api-eve .api-index h3 {
+  margin: 0 0 6px;
+  font-family: "IM Fell English SC", "Old Standard TT", serif;
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.stop-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.stop-list li {
+  border-bottom: 1px dotted var(--hair);
+  padding: 5px 0;
+  font-size: 0.84rem;
+  line-height: 1.42;
+  color: var(--ink-soft);
+}
+
+.api-eve .api-pkg .band-head {
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.api-eve .api-body .entry h3 {
+  font-size: 1.14rem;
+}
+
+@media (max-width: 1020px) {
+  .proc-lab,
+  .eve-grid,
+  .api-eve-grid,
+  .api-eve-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proc-lab .lab-stage {
+    border-right: 0;
+    padding-right: 0;
+    border-bottom: 1px solid var(--rule-soft);
+    padding-bottom: 12px;
+  }
+  .proc-lab .lab-side {
+    padding-left: 0;
+    padding-top: 12px;
+  }
+  .api-eve-grid .eve-main {
+    border-right: 0;
+    padding-right: 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .api-eve-grid .eve-side {
+    padding-left: 0;
+    padding-top: 12px;
+  }
+  .api-eve .api-index {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .eve-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eve-strip article {
+    padding: 9px 12px 10px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .eve-strip article:nth-child(2n) {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .eve-strip article:nth-child(2n + 1) {
+    padding-left: 0;
+  }
+  .eve-strip article:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .proceedings {
+    outline-offset: 3px;
+    padding: 18px 12px 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .eve-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .eve-strip article,
+  .eve-strip article:nth-child(2n),
+  .eve-strip article:nth-child(2n + 1) {
+    border-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .eve-strip article:last-child {
+    border-bottom: 0;
+  }
+  .proc-plate .lab-tabs {
+    justify-content: flex-start;
+  }
+  .api-count {
+    margin-left: 0;
+    width: 100%;
+  }
+}

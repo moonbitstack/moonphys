@@ -163,6 +163,10 @@ def declared(folder):
     return names, impls
 
 
+def declared_names_of(folder):
+    return declared(folder)[0]
+
+
 def render():
     nav, body = [], []
     for pkg, folder, intro in PACKAGES:
@@ -233,8 +237,14 @@ def render():
         if missing:
             raise SystemExit(f"{pkg}: the reference leaves out {', '.join(missing)}")
 
+    total = sum(len(declared_names_of(folder)) for _, folder, _ in PACKAGES)
+    count_label = f"{total} entries · {len(PACKAGES)} packages"
     page = (ROOT / "docs" / "api.template.html").read_text(encoding="utf-8")
-    page = page.replace("<!-- nav -->", "\n".join(nav)).replace("<!-- body -->", "\n".join(body))
+    page = (
+        page.replace("<!-- nav -->", "\n".join(nav))
+        .replace("<!-- body -->", "\n".join(body))
+        .replace("<!-- count -->", count_label)
+    )
     (ROOT / "docs" / "api.html").write_text(page, encoding="utf-8", newline="\n")
 
 

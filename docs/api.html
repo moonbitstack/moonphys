@@ -65,61 +65,42 @@
     <a class="gh-link" href="https://github.com/moonbitstack/moonphys" data-zh="代码仓库"><svg viewBox='0 0 16 16' aria-hidden='true'><path fill='currentColor' d='M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z'/></svg><span data-zh="代码仓库">Repository</span></a>
   </nav>
 </header>
-<main class="sheet">
-<div class="api-intro">
+<main class="sheet api-eve">
+<div class="eve-head api-eve-head">
   <div>
     <p class="kicker" data-zh="参考 · 全文类目">Reference · The Full Catalogue</p>
-    <h1 data-zh="条目索引">An Index of Entries</h1>
-    <p data-zh="本页由 scripts/gen_api.py 从各包的 pkg.generated.mbti 与源码文档注释自动排印。界面脚本文档里的每个公开项都在此列出；CI 重跑脚本后若页面有差异即拒绝部署。">This page is typeset by scripts/gen_api.py from each package's pkg.generated.mbti and the doc comments in the sources. Every public item in the interface files is listed here; CI reruns the script and refuses to deploy if the page differs.</p>
+    <h1><span data-zh="条目">An Index of</span> <em data-zh="索引">Entries</em></h1>
   </div>
-  <div class="api-search">
-    <label for="api-filter" data-zh="检索">Search</label>
-    <input id="api-filter" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. World2D, toi, raycast" aria-label="Filter reference entries">
-  </div>
+  <p class="eve-lede" data-zh="本页由 scripts/gen_api.py 从各包的 pkg.generated.mbti 与源码文档注释自动排印。界面脚本文档里的每个公开项都在此列出；CI 重跑脚本后若页面有差异即拒绝部署。">Typeset by scripts/gen_api.py from each package's pkg.generated.mbti and the doc comments in the sources. Every public item in the interface files is listed here; CI reruns the script and refuses to deploy if the page differs.</p>
 </div>
-<div class="api-layout">
-  <aside class="api-index scroll" aria-label="Reference index">
-    <h2 data-zh="类目">Packages &amp; Entries</h2>
-    <ul>
-<li><a href="#api-moonphys-top">moonphys</a><ol class="sub">
-<li><a href="#api-moonphys-new-material">new_material</a></li>
-<li><a href="#api-moonphys-world2d">world2d</a></li>
-<li><a href="#api-moonphys-world3d">world3d</a></li>
-</ol></li>
-<li><a href="#api-spec-top">spec</a><ol class="sub">
-<li><a href="#api-spec-bodykind">BodyKind</a></li>
-<li><a href="#api-spec-bvhbroadphase2">BvhBroadPhase2</a></li>
-<li><a href="#api-spec-bvhbroadphase3">BvhBroadPhase3</a></li>
-<li><a href="#api-spec-contact2d">Contact2D</a></li>
-<li><a href="#api-spec-contact3d">Contact3D</a></li>
-<li><a href="#api-spec-material">Material</a></li>
-<li><a href="#api-spec-shape2d">Shape2D</a></li>
-<li><a href="#api-spec-shape3d">Shape3D</a></li>
-<li><a href="#api-spec-broadphase2">BroadPhase2</a></li>
-<li><a href="#api-spec-broadphase3">BroadPhase3</a></li>
-</ol></li>
-<li><a href="#api-p2d-top">p2d</a><ol class="sub">
-<li><a href="#api-p2d-toi-circle-circle">toi_circle_circle</a></li>
-<li><a href="#api-p2d-body2d">Body2D</a></li>
-<li><a href="#api-p2d-distancejoint2d">DistanceJoint2D</a></li>
-<li><a href="#api-p2d-world2d">World2D</a></li>
-</ol></li>
-<li><a href="#api-p3d-top">p3d</a><ol class="sub">
-<li><a href="#api-p3d-gjk-sphere-box">gjk_sphere_box</a></li>
-<li><a href="#api-p3d-raycast-sphere">raycast_sphere</a></li>
-<li><a href="#api-p3d-body3d">Body3D</a></li>
-<li><a href="#api-p3d-world3d">World3D</a></li>
-</ol></li>
-<li><a href="#api-laws-top">laws</a><ol class="sub">
-<li><a href="#api-laws-law-aabb-ordered">law_aabb_ordered</a></li>
-<li><a href="#api-laws-law-broadphase-overlap-sym">law_broadphase_overlap_sym</a></li>
-<li><a href="#api-laws-law-momentum-conserved">law_momentum_conserved</a></li>
-<li><a href="#api-laws-law-penetration-nonneg">law_penetration_nonneg</a></li>
-<li><a href="#api-laws-law-restitution-clamped">law_restitution_clamped</a></li>
-</ol></li>
-    </ul>
-  </aside>
-  <div class="api-body" id="api-body">
+
+<div class="api-search eve-search">
+  <label for="api-filter" data-zh="检索">Search</label>
+  <input id="api-filter" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. World2D, toi, raycast" aria-label="Filter reference entries">
+  <span class="api-count" id="api-count">45 entries · 5 packages</span>
+</div>
+
+<div class="eve-strip api-strip">
+  <article>
+    <h4><a href="#api-moonphys-top">@moonphys</a></h4>
+    <p data-zh="world2d、world3d 与 new_material：一站式构造器。">world2d, world3d and new_material: the one-call constructors.</p>
+  </article>
+  <article>
+    <h4><a href="#api-p2d-top">@p2d</a> · <a href="#api-p3d-top">@p3d</a></h4>
+    <p data-zh="二维与三维刚体世界、距离关节、扫掠碰撞与三维几何查询。">2D and 3D rigid-body worlds, distance joints, swept CCD and 3D geometry queries.</p>
+  </article>
+  <article>
+    <h4><a href="#api-spec-top">@spec</a></h4>
+    <p data-zh="形状、材质、接触记录与开放宽相 trait。">Shapes, materials, contact records and the open broad-phase traits.</p>
+  </article>
+  <article>
+    <h4><a href="#api-laws-top">@laws</a></h4>
+    <p data-zh="供 moon prove 使用的区间、动量、恢复系数与重叠引理。">Interval, momentum, restitution and overlap lemmas for moon prove.</p>
+  </article>
+</div>
+
+<div class="eve-grid api-eve-grid">
+  <div class="eve-main api-body" id="api-body">
     <p class="api-empty" data-zh="没有条目匹配这次查询。">No entry matches this enquiry.</p>
 <section class="api-pkg" id="api-moonphys-top">
 <div class="band-head"><h2>moonphys</h2><span class="route">moonbitstack/moonphys</span></div>
@@ -424,6 +405,54 @@ without gravity; static bodies never move.</p></div>
 </div>
 </section>
   </div>
+  <aside class="eve-side api-index scroll" aria-label="Reference index">
+    <h3 data-zh="停刊快讯">Stop Press</h3>
+    <ul class="stop-list">
+      <li data-zh="公开项全部列出，重跑生成器无差异。">Every public item is listed; rerunning the generator yields no diff.</li>
+      <li data-zh="宽相返回去重配对，保证 i &lt; j。">The broad phase returns deduplicated pairs with i &lt; j.</li>
+      <li data-zh="法线由接触对的第一个刚体指向第二个。">Normals point from the first body of a pair to the second.</li>
+      <li data-zh="状态哈希用 FNV-1a 覆盖刚体位置与速度。">The state hash covers body positions and velocities with FNV-1a.</li>
+    </ul>
+    <h3 data-zh="类目">Packages &amp; Entries</h3>
+    <ul>
+<li><a href="#api-moonphys-top">moonphys</a><ol class="sub">
+<li><a href="#api-moonphys-new-material">new_material</a></li>
+<li><a href="#api-moonphys-world2d">world2d</a></li>
+<li><a href="#api-moonphys-world3d">world3d</a></li>
+</ol></li>
+<li><a href="#api-spec-top">spec</a><ol class="sub">
+<li><a href="#api-spec-bodykind">BodyKind</a></li>
+<li><a href="#api-spec-bvhbroadphase2">BvhBroadPhase2</a></li>
+<li><a href="#api-spec-bvhbroadphase3">BvhBroadPhase3</a></li>
+<li><a href="#api-spec-contact2d">Contact2D</a></li>
+<li><a href="#api-spec-contact3d">Contact3D</a></li>
+<li><a href="#api-spec-material">Material</a></li>
+<li><a href="#api-spec-shape2d">Shape2D</a></li>
+<li><a href="#api-spec-shape3d">Shape3D</a></li>
+<li><a href="#api-spec-broadphase2">BroadPhase2</a></li>
+<li><a href="#api-spec-broadphase3">BroadPhase3</a></li>
+</ol></li>
+<li><a href="#api-p2d-top">p2d</a><ol class="sub">
+<li><a href="#api-p2d-toi-circle-circle">toi_circle_circle</a></li>
+<li><a href="#api-p2d-body2d">Body2D</a></li>
+<li><a href="#api-p2d-distancejoint2d">DistanceJoint2D</a></li>
+<li><a href="#api-p2d-world2d">World2D</a></li>
+</ol></li>
+<li><a href="#api-p3d-top">p3d</a><ol class="sub">
+<li><a href="#api-p3d-gjk-sphere-box">gjk_sphere_box</a></li>
+<li><a href="#api-p3d-raycast-sphere">raycast_sphere</a></li>
+<li><a href="#api-p3d-body3d">Body3D</a></li>
+<li><a href="#api-p3d-world3d">World3D</a></li>
+</ol></li>
+<li><a href="#api-laws-top">laws</a><ol class="sub">
+<li><a href="#api-laws-law-aabb-ordered">law_aabb_ordered</a></li>
+<li><a href="#api-laws-law-broadphase-overlap-sym">law_broadphase_overlap_sym</a></li>
+<li><a href="#api-laws-law-momentum-conserved">law_momentum_conserved</a></li>
+<li><a href="#api-laws-law-penetration-nonneg">law_penetration_nonneg</a></li>
+<li><a href="#api-laws-law-restitution-clamped">law_restitution_clamped</a></li>
+</ol></li>
+    </ul>
+  </aside>
 </div>
 </main>
 <footer class="site-foot">
