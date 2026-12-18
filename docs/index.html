@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2096%2096'%3E%3Cpath%20d='M7%209L38%2024L22%2030Z'%20fill='%2523b63e27'/%3E%3Cpath%20d='M89%2087L58%2072L74%2066Z'%20fill='%2523bc8d3e'/%3E%3Ccircle%20cx='37'%20cy='37'%20r='14'%20fill='%2523b63e27'/%3E%3Ccircle%20cx='59'%20cy='59'%20r='14'%20fill='%2523bc8d3e'/%3E%3Cpath%20d='M48%2042.6L50.2%2046.1L53.7%2048L50.2%2049.9L48%2053.4L45.8%2049.9L42.3%2048L45.8%2046.1Z'%20fill='%2523b43c26'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2096%2096'%3E%3Cpath%20d='M7%209L38%2024L22%2030Z'%20fill='%232f6477'/%3E%3Cpath%20d='M89%2087L58%2072L74%2066Z'%20fill='%236f8790'/%3E%3Ccircle%20cx='37'%20cy='37'%20r='14'%20fill='%232f6477'/%3E%3Ccircle%20cx='59'%20cy='59'%20r='14'%20fill='%236f8790'/%3E%3Cpath%20d='M48%2042.6L50.2%2046.1L53.7%2048L50.2%2049.9L48%2053.4L45.8%2049.9L42.3%2048L45.8%2046.1Z'%20fill='%23245b70'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moonphys — Deterministic 2D &amp; 3D Rigid-Body Physics in MoonBit</title>
 <meta name="description" content="Moonphys is a deterministic 2D and 3D collision detection and rigid-body physics engine in pure MoonBit: BVH broad phase, contact response, swept CCD, distance joints and parallel integration on four backends.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IM+Fell+English+SC&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IM+Fell+English+SC&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
 </head>
@@ -87,6 +87,15 @@
         <p class="small-note" data-zh="并行积分在 1、4、8 个工作线程上返回同一串比特，调度器从不改变结果。">Parallel integration returns the same bits on 1, 4 or 8 workers; the schedule never changes the answer.</p>
       </div>
       <div class="ledger">
+        <div class="ledger-head"><span data-zh="晨间气象与船期">Morning Weather &amp; Shipping</span><span class="no">Bulletin</span></div>
+        <ul class="weather-list">
+          <li><span data-zh="伦敦">London</span><span data-zh="寒冷晴朗；八时墨干">Cold, clear; ink dries by eight.</span></li>
+          <li><span data-zh="四台印刷机">Four presses</span><span data-zh="全部运转，无停歇">All running; no stoppages.</span></li>
+          <li><span data-zh="重力">Gravity</span><span>−9.80665</span></li>
+          <li><span data-zh="接触">Contacts</span><span data-zh="午后转密">Dense by noon.</span></li>
+        </ul>
+      </div>
+      <div class="ledger">
         <div class="ledger-head"><span data-zh="本期目录">Contents</span><span class="no">Folio</span></div>
         <ul class="toc-list">
           <li><a href="index.html"><span data-zh="首页 · 头条与方程">Front Page · Lead &amp; Equations</span><span class="folio">p. 1</span></a></li>
@@ -102,6 +111,7 @@
     <p class="kicker" data-zh="头条文章">The Leading Article</p>
     <h1 class="lead-title"><span data-zh="确定性，">Determinism,</span> <em data-zh="以铅字铸成。">set in solid type.</em></h1>
     <p class="lead-deck" data-zh="一份关于接触、约束与连续时间的学报。Moonphys 在每一个后端上以完全相同的方式推进刚体，再用一枚哈希加以证明。">A journal of contacts, constraints and continuous time. <strong>Moonphys</strong> steps rigid bodies the same way on every backend, then proves it with a hash.</p>
+    <p class="byline"><span data-zh="本报物理记者">From our Physics Correspondent</span><span class="byline-sep" aria-hidden="true">—</span><span data-zh="伦敦">London</span></p>
 
     <figure class="plate" id="plate-i">
       <svg viewBox="0 0 700 270" role="img" aria-label="Copperplate engraving of two hatched bodies approaching, colliding at a contact point with a normal vector and swept trajectory arcs.">
@@ -180,10 +190,12 @@
       <figcaption class="plate-caption" data-zh="图版 I —— 等质量刚体在接触平面上的冲量交换；法线 n 与扫掠轨迹由窄相求解。">Plate I — Impulse exchange between equal masses across a contact plane; the normal n and swept arcs are resolved by the narrow phase.</figcaption>
     </figure>
 
+    <p class="lead-dateline"><span data-zh="伦敦印刷房，12月19日电">Pressroom, London, Dec. 19.</span></p>
     <div class="prose-cols">
       <p data-zh="关于碰撞的学问应当像旧式印刷一样可靠：放进同一副铅字，就得到同一页。Moonphys 把这句话做成了计算结构。二维与三维世界共享同一套形状与材质的契约，刚体按固定步长推进；重力先进入速度，宽相在 BVH 中找出叠盒对，窄相给出单位法线与穿透深度，冲量按恢复系数与逆质量之和分配。">The study of collision ought to be as dependable as letterpress: put in the same type, and the same page comes out. Moonphys makes that a computational structure. The 2D and 3D worlds share one contract for shapes and materials, and bodies advance on a fixed step. Gravity enters velocity first; the broad phase finds overlapping boxes in a BVH; the narrow phase returns a unit normal and a penetration depth; the impulse is shared by restitution and the sum of inverse masses.</p>
       <p data-zh="接触之后，位置修正把重叠按比例推开，距离关节把成对的刚体拉回静止长度，连续碰撞则以二次方程求出扫掠圆的首个撞击时刻。三维世界里，球与盒、射线与球都有独立的判定函数；并行积分与动能归约把工作分给多个线程，却把结果比特原样收回。">After contact, positional correction separates the overlap, distance joints pull pairs back toward their rest length, and continuous collision solves a quadratic for the first time of impact of swept circles. In three dimensions, spheres, boxes, rays and spheres each have their own predicate; parallel integration distributes work across threads and collects the result bit for bit.</p>
     </div>
+    <p class="jump-line"><a href="guide.html"><span data-zh="续见第二版 — 实地手册">Continued on Page 2 — The Field Manual</span> <span aria-hidden="true">→</span></a></p>
 
     <div class="cta-row">
       <a class="btn-stamp" href="guide.html"><span data-zh="读递进指南">Read the Dispatches</span><span class="arrow" aria-hidden="true">→</span></a>
@@ -276,7 +288,32 @@
   </article>
 </section>
 
-<div class="section-flag"><span class="sec-no">No. IV</span><span data-zh="读者来信 · 一段可编译的样板">From the Correspondence · A Compilable Specimen</span></div>
+<div class="section-flag"><span class="sec-no">The Ledger</span><span data-zh="今晨四版 · 同一枚哈希">This Morning's Four Editions, One Hash</span></div>
+
+<section class="back-ledger" aria-label="Backend ledger">
+  <div class="ledger-story">
+    <p class="kicker" data-zh="商业与航运">Markets &amp; Shipping</p>
+    <h2 data-zh="四台印刷机，一副铅字。">Four presses, one setting of type.</h2>
+    <p data-zh="今晨消息：wasm、wasm-gc、js 与 native 四个后端都由同一副铅字开机，输出的状态哈希逐位一致。印厂主事称，调度器只改变工作分配，不改变求和次序。">City notes this morning: wasm, wasm-gc, js and native all went to press from the same forme, and the state hash came back identical to the bit. The works foreman reports that the scheduler changes only the allocation of work, never the order of the sum.</p>
+    <p data-zh="本仓四目标测试全数报绿，公开接口未改一字；并行路径在 1、4、8 个工作线程下复现同一枚收据。">The four-target suite stands green and not a public interface has moved; the parallel path returns the same receipt on 1, 4 and 8 workers.</p>
+  </div>
+  <div class="table-wrap scroll">
+    <table class="market-table">
+      <caption data-zh="今晨各版对照 · 固定 1/60 秒步长">This morning's editions compared · fixed 1/60 s step</caption>
+      <thead>
+        <tr><th scope="col" data-zh="版次">Edition</th><th scope="col" data-zh="宽相">Broad phase</th><th scope="col" data-zh="窄相">Narrow phase</th><th scope="col" data-zh="并行">Parallel</th><th scope="col" data-zh="收据">Receipt</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">wasm</th><td>Bvh2 / Bvh3</td><td data-zh="接触 · 扫掠">Contacts · CCD</td><td>par_for</td><td class="ledger-stamp" data-zh="逐位一致">Bit-exact</td></tr>
+        <tr><th scope="row">wasm-gc</th><td>Bvh2 / Bvh3</td><td data-zh="接触 · 扫掠">Contacts · CCD</td><td>par_for</td><td class="ledger-stamp" data-zh="逐位一致">Bit-exact</td></tr>
+        <tr><th scope="row">js</th><td>Bvh2 / Bvh3</td><td data-zh="接触 · 扫掠">Contacts · CCD</td><td>par_for</td><td class="ledger-stamp" data-zh="逐位一致">Bit-exact</td></tr>
+        <tr><th scope="row">native</th><td>Bvh2 / Bvh3</td><td data-zh="接触 · 扫掠">Contacts · CCD</td><td>par_for</td><td class="ledger-stamp" data-zh="逐位一致">Bit-exact</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-flag"><span class="sec-no">No. V</span><span data-zh="读者来信 · 一段可编译的样板">From the Correspondence · A Compilable Specimen</span></div>
 
 <section class="specimen" id="specimen">
   <div>
@@ -322,8 +359,42 @@ state_hash = 6749732189430291683</pre>
   </div>
   <div class="note">
     <span class="note-label" data-zh="如何阅读">How to read the bench</span>
-    <span data-zh="红色刚体是动态体，空心线框是静态边界，黄铜色细线是距离关节，虚线连接的是被 BVH 宽相配成一对的刚体。暂停后仍可继续投放，或点击重置重新布置。">Red bodies are dynamic, open outlines are static boundaries, brass lines are distance joints, and dashed ties join bodies that the BVH broad phase paired. You may keep dropping bodies while paused, or reset to rearrange the bench.</span>
+    <span data-zh="钢青色刚体是动态体，空心线框是静态边界，灰蓝色细线是距离关节，虚线连接的是被 BVH 宽相配成一对的刚体。暂停后仍可继续投放，或点击重置重新布置。">Steel-blue bodies are dynamic, open outlines are static boundaries, slate-blue lines are distance joints, and dashed ties join bodies that the BVH broad phase paired. You may keep dropping bodies while paused, or reset to rearrange the bench.</span>
   </div>
+</section>
+
+<div class="section-flag"><span class="sec-no">No. VI</span><span data-zh="社论 · 读者来信 · 分类广告">The Leader, Letters &amp; Classifieds</span></div>
+
+<section class="opinion-band" aria-label="Editorial, letters and classifieds">
+  <article class="leader-col">
+    <p class="kicker" data-zh="本报社论">The Leader</p>
+    <h2 data-zh="定步之约">The Compact of the Fixed Step</h2>
+    <div class="leader-body">
+      <p data-zh="一份晨报的全部信用，在于读者相信今天的字与昨日的字出自同一副铅模。物理引擎的信用亦然：给定同样的状态与时间步，它必须逐位给出同样的下一页。">The whole credit of a morning paper is that the reader trusts today's letters to come from the same punches as yesterday's. So too with a physics engine: given the same state and timestep, it must set the same next page to the bit.</p>
+      <p data-zh="浮点运算并不天然服从这种约定；并行线程更会诱惑人把求和次序随手打乱。本库的做法近乎古板：固定步长、固定归约次序、固定哈希，再让四个后端各自校对。古板在此处不是缺点，而是晨报能按时送达的理由。">Floating-point arithmetic does not keep that compact by itself, and parallel threads tempt one to shuffle the order of a sum. This library answers almost stubbornly: a fixed step, a fixed reduction order, a fixed hash, checked on all four presses. Stubbornness here is no vice; it is why the morning edition arrives on time.</p>
+    </div>
+    <p class="leader-sign" data-zh="——《物理学报》编辑部">— The Editor</p>
+  </article>
+  <aside class="letters-col">
+    <h3 class="col-title" data-zh="读者来信">Letters to the Editor</h3>
+    <article class="letter">
+      <p data-zh="先生：——我试着把距离关节调到 0.5 的刚度，摆锤每一步只走一半误差。稳妥，但我也想念一步到位的痛快。">Sir, — I set the distance joint to stiffness 0.5 and the bob covered half its error each step. Safe, though I confess I miss the satisfaction of a single step.</p>
+      <p class="letter-sign" data-zh="谨上，一位摆锤观察者">Yours,<span>A Pendulum Watcher</span></p>
+    </article>
+    <article class="letter">
+      <p data-zh="先生：——扫掠圆在起点重叠时报告 Some(0.0)，起初我以为这是故障，后来才明白那是最早的撞击时刻。">Sir, — When the swept circles overlapped at the start I was told Some(0.0) and took it for a fault, until I saw it was the earliest possible moment of impact.</p>
+      <p class="letter-sign" data-zh="谨上，一位连续碰撞读者">Yours,<span>A Continuous Reader</span></p>
+    </article>
+  </aside>
+  <aside class="classified-col">
+    <h3 class="col-title" data-zh="分类广告">Classified Advertisements</h3>
+    <ul class="classified-list">
+      <li><b data-zh="招领">FOUND</b><span data-zh="一枚 64 位收据，拾于回滚之后。请携同一组输入认领。">One 64-bit receipt, found after a rollback. Claim with identical inputs.</span></li>
+      <li><b data-zh="转让">FOR SALE</b><span data-zh="等质量弹性碰撞，恢复系数 1.0；撞击后速度交换整齐。">Equal-mass elastic exchange, restitution 1.0; velocities swap cleanly on impact.</span></li>
+      <li><b data-zh="启事">NOTICE</b><span data-zh="三维实验台：球在盒前，接触方可成立。切勿颠倒次序。">3D bench: the sphere must be listed before the box for sphere–box contact. Do not reverse the order.</span></li>
+      <li><b data-zh="征求">WANTED</b><span data-zh="并行调度器，要求工作窃取时不改哈希。">A parallel scheduler that leaves the hash untouched while stealing work.</span></li>
+    </ul>
+  </aside>
 </section>
 </main>
 <footer class="site-foot">
