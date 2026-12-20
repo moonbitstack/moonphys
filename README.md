@@ -184,6 +184,10 @@ assert_true(energy > 0.0)
 - **Contact normals.** Normals always point from the first body of the pair to
   the second.
 
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants, `scripts/verify_phys_ref.py`, `moon test` conformance suite.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
