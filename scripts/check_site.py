@@ -266,7 +266,10 @@ if missing:
     fail(f"api.html: missing public entries: {', '.join(sorted(set(missing)))}")
 for folder in PACKAGES:
     text = read(ROOT / folder / "pkg.generated.mbti")
-    if not text.startswith("// Generated using `moon info`"):
+    if not (
+        text.startswith("// Generated using `moon info`")
+        or text.startswith("// Generated file, DON'T EDIT IT")
+    ):
         fail(f"{folder}/pkg.generated.mbti is not generated")
 ok(f"api.html lists all {len(expected)} declared public names")
 
