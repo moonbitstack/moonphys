@@ -1,6 +1,6 @@
 name = "moonbitstack/moonphys"
 
-version = "0.1.3"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -29,6 +29,9 @@ keywords = [
   "constraint",
   "raycast",
   "simulation",
+  "rapier",
+  "box2d",
+  "bullet",
 ]
 
 description = "MoonBit moonphys library."
@@ -36,8 +39,8 @@ description = "MoonBit moonphys library."
 source = "src"
 
 import {
-  "moonbitstack/moonmath@0.4.2",
-  "moonbitstack/moonstl@0.6.1",
-  "moonbitstack/moonsync@0.2.1",
-  "moonbitstack/moonvec@0.2.4",
+  "moonbitstack/moonmath@0.5.0",
+  "moonbitstack/moonstl@0.7.0",
+  "moonbitstack/moonsync@0.3.0",
+  "moonbitstack/moonvec@0.2.5",
 }
