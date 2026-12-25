@@ -1,0 +1,41 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonphys/drivers/wgpu"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmath",
+  "moonbitstack/moonphys/spec",
+  "moonbitstack/moontile/kernel",
+}
+
+// Values
+pub fn compile_xpbd_wgpu(Int32, Double, Double) -> Result[XpbdWgpuPipeline, String]
+
+pub fn step_xpbd_sim(XpbdWgpuPipeline, ArrayView[Double], ArrayView[Double], ArrayView[Double], Double) -> Result[(Array[Double], Array[Double]), String]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct WgpuBroadPhase2 {
+  cell_size : Double
+}
+pub fn WgpuBroadPhase2::new(cell_size? : Double) -> Self
+pub impl @spec.BroadPhase2 for WgpuBroadPhase2
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WgpuBroadPhase3 {
+  cell_size : Double
+}
+pub fn WgpuBroadPhase3::new(cell_size? : Double) -> Self
+pub impl @spec.BroadPhase3 for WgpuBroadPhase3
+
+pub struct XpbdWgpuPipeline {
+  count : Int32
+  specs : Array[@kernel.KernelSpec]
+  wgsl : Array[String]
+}
+
+// Type aliases
+
+// Traits

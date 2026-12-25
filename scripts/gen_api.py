@@ -13,6 +13,7 @@ PACKAGES = [
     ("spec", "src/spec", "Shared contracts: shapes, materials, body kinds, contact records, and the open broad-phase traits."),
     ("p2d", "src/p2d", "2D rigid bodies, the deterministic world solver, distance joints, swept continuous collision, and parallel helpers."),
     ("p3d", "src/p3d", "3D rigid bodies, the world solver, sphere-box overlap, and sphere ray casts."),
+    ("drivers/wgpu", "src/drivers/wgpu", "Opt-in WebGPU broad-phase and XPBD tile-kernel acceleration driver via moontile."),
     ("laws", "src/laws", "Proof lemmas for `moon prove`: ordered intervals, non-negative penetration, clamped restitution, conserved momentum, and symmetric overlap."),
 ]
 DECL = re.compile(

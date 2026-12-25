@@ -1,6 +1,6 @@
 name = "moonbitstack/moonphys"
 
-version = "0.2.0"
+version = "0.2.1"
 
 readme = "README.md"
 
@@ -40,7 +40,8 @@ source = "src"
 
 import {
   "moonbitstack/moonmath@0.5.0",
-  "moonbitstack/moonstl@0.7.0",
-  "moonbitstack/moonsync@0.3.0",
+  "moonbitstack/moonstl@0.7.1",
+  "moonbitstack/moonsync@0.3.1",
+  "moonbitstack/moontile@0.1.5",
   "moonbitstack/moonvec@0.2.5",
 }

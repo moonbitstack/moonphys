@@ -77,7 +77,7 @@
 <div class="api-search eve-search">
   <label for="api-filter" data-zh="检索">Search</label>
   <input id="api-filter" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. World2D, toi, raycast" aria-label="Filter reference entries">
-  <span class="api-count" id="api-count">45 entries · 5 packages</span>
+  <span class="api-count" id="api-count">52 entries · 6 packages</span>
 </div>
 
 <div class="eve-strip api-strip">
@@ -375,6 +375,52 @@ correction, then integrates positions. Kinematic bodies move by velocity
 without gravity; static bodies never move.</p></div>
 </div>
 </section>
+<section class="api-pkg" id="api-drivers/wgpu-top">
+<div class="band-head"><h2>drivers/wgpu</h2><span class="route">moonbitstack/moonphys/drivers/wgpu</span></div>
+<p>Opt-in WebGPU broad-phase and XPBD tile-kernel acceleration driver via moontile.</p>
+<div class="entry" id="api-drivers/wgpu-compile-xpbd-wgpu" data-entry="compile_xpbd_wgpu">
+<h3><span class="kind">fn</span>compile_xpbd_wgpu</h3>
+<pre class="sig scroll">pub fn compile_xpbd_wgpu(Int32, Double, Double) -&gt; Result[XpbdWgpuPipeline, String]</pre>
+<p>Compile two-stage XPBD velocity and position update kernels into WGSL
+compute shaders via <code>moontile/wgpu</code>.</p>
+</div>
+<div class="entry" id="api-drivers/wgpu-step-xpbd-sim" data-entry="step_xpbd_sim">
+<h3><span class="kind">fn</span>step_xpbd_sim</h3>
+<pre class="sig scroll">pub fn step_xpbd_sim(XpbdWgpuPipeline, ArrayView[Double], ArrayView[Double], ArrayView[Double], Double) -&gt; Result[(Array[Double], Array[Double]), String]</pre>
+<p>Execute one symplectic XPBD integration step via <code>moontile/sim</code> tile
+kernels, returning <code>(positions_next, velocities_next)</code>. Bodies with
+<code>inv_masses[i] &lt;= 0.0</code> stay static and unchanged.</p>
+</div>
+<div class="entry" id="api-drivers/wgpu-wgpubroadphase2" data-entry="wgpubroadphase2">
+<h3><span class="kind">struct</span>WgpuBroadPhase2</h3>
+<p>Tile-grid 2D broad phase implementing <code>@spec.BroadPhase2</code>.
+
+Produces the exact sorted pair set <code>(i, j)</code> with <code>i &lt; j</code> for every
+overlapping pair of axis-aligned 2D bounding boxes.</p>
+<pre class="sig scroll">pub(all) struct WgpuBroadPhase2 {</pre>
+<ul class="variants"><li>cell_size : Double</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="member" id="api-drivers/wgpu-wgpubroadphase2-new"><pre class="sig scroll">pub fn WgpuBroadPhase2::new(cell_size? : Double) -&gt; Self</pre><p>Create a 2D tile-grid broad phase with the given spatial cell size.</p></div>
+</div>
+<div class="entry" id="api-drivers/wgpu-wgpubroadphase3" data-entry="wgpubroadphase3">
+<h3><span class="kind">struct</span>WgpuBroadPhase3</h3>
+<p>Tile-grid 3D broad phase implementing <code>@spec.BroadPhase3</code>.
+
+Produces the exact sorted pair set <code>(i, j)</code> with <code>i &lt; j</code> for every
+overlapping pair of axis-aligned 3D bounding boxes.</p>
+<pre class="sig scroll">pub(all) struct WgpuBroadPhase3 {</pre>
+<ul class="variants"><li>cell_size : Double</li></ul>
+<p>The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="member" id="api-drivers/wgpu-wgpubroadphase3-new"><pre class="sig scroll">pub fn WgpuBroadPhase3::new(cell_size? : Double) -&gt; Self</pre><p>Create a 3D tile-grid broad phase with the given spatial cell size.</p></div>
+</div>
+<div class="entry" id="api-drivers/wgpu-xpbdwgpupipeline" data-entry="xpbdwgpupipeline">
+<h3><span class="kind">struct</span>XpbdWgpuPipeline</h3>
+<p>Compiled WebGPU compute pipeline for XPBD particle/body integration via
+<code>moontile</code>.</p>
+<pre class="sig scroll">pub struct XpbdWgpuPipeline {</pre>
+<ul class="variants"><li>count : Int32</li><li>specs : Array[@kernel.KernelSpec]</li><li>wgsl : Array[String]</li></ul>
+</div>
+</section>
 <section class="api-pkg" id="api-laws-top">
 <div class="band-head"><h2>laws</h2><span class="route">moonbitstack/moonphys/laws</span></div>
 <p>Proof lemmas for <code>moon prove</code>: ordered intervals, non-negative penetration, clamped restitution, conserved momentum, and symmetric overlap.</p>
@@ -443,6 +489,13 @@ without gravity; static bodies never move.</p></div>
 <li><a href="#api-p3d-raycast-sphere">raycast_sphere</a></li>
 <li><a href="#api-p3d-body3d">Body3D</a></li>
 <li><a href="#api-p3d-world3d">World3D</a></li>
+</ol></li>
+<li><a href="#api-drivers/wgpu-top">drivers/wgpu</a><ol class="sub">
+<li><a href="#api-drivers/wgpu-compile-xpbd-wgpu">compile_xpbd_wgpu</a></li>
+<li><a href="#api-drivers/wgpu-step-xpbd-sim">step_xpbd_sim</a></li>
+<li><a href="#api-drivers/wgpu-wgpubroadphase2">WgpuBroadPhase2</a></li>
+<li><a href="#api-drivers/wgpu-wgpubroadphase3">WgpuBroadPhase3</a></li>
+<li><a href="#api-drivers/wgpu-xpbdwgpupipeline">XpbdWgpuPipeline</a></li>
 </ol></li>
 <li><a href="#api-laws-top">laws</a><ol class="sub">
 <li><a href="#api-laws-law-aabb-ordered">law_aabb_ordered</a></li>
