@@ -3,11 +3,26 @@ package "moonbitstack/moonphys/p2d"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonmath",
   "moonbitstack/moonphys/spec",
   "moonbitstack/moonsync/par",
 }
 
 // Values
+pub fn collide_2d(Int32, Int32, Body2D, Body2D) -> @spec.Contact2D?
+
+pub fn gjk2_intersect(Body2D, Body2D) -> Bool
+
+pub fn gjk2_support(&@spec.Support2, Double, Double, Double, &@spec.Support2, Double, Double, Double) -> Bool
+
+pub fn raycast_box2(Double, Double, Double, Double, Double, Double, Double, Double) -> (Double, Double, Double)?
+
+pub fn raycast_circle2(Double, Double, Double, Double, Double, Double, Double) -> Double?
+
+pub fn support2_body(Body2D, Double, Double) -> (Double, Double)
+
+pub fn toi_cast2(Body2D, Body2D, Double) -> Double?
+
 pub fn toi_circle_circle(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Double?
 
 // Errors
@@ -19,13 +34,36 @@ pub(all) struct Body2D {
   mut y : Double
   mut vx : Double
   mut vy : Double
+  mut rot : Double
+  mut omega : Double
   inv_mass : Double
+  mut inv_inertia : Double
+  mut lin_damping : Double
+  mut ang_damping : Double
+  mut gravity_scale : Double
+  mut filter : @spec.CollisionFilter
+  mut is_sensor : Bool
+  mut sleeping : Bool
+  mut sleep_time : Double
   shape : @spec.Shape2D
   material : @spec.Material
   kind : @spec.BodyKind
 }
+pub fn Body2D::apply_impulse(Self, Double, Double, rx? : Double, ry? : Double) -> Unit
 pub fn Body2D::dynamic(Double, Double, Double, @spec.Shape2D, material? : @spec.Material) -> Self
+pub fn Body2D::kinematic(Double, Double, @spec.Shape2D, material? : @spec.Material) -> Self
 pub fn Body2D::static_body(Double, Double, @spec.Shape2D, material? : @spec.Material) -> Self
+pub fn Body2D::wake(Self) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Character2D {
+  body : Int32
+  max_slope_cos : Double
+  snap_dist : Double
+  mut grounded : Bool
+}
+pub fn Character2D::move_and_slide(Self, World2D, Double, Double) -> Unit
+pub fn Character2D::new(Int32, max_slope_deg? : Double, snap_dist? : Double) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct DistanceJoint2D {
@@ -36,19 +74,53 @@ pub(all) struct DistanceJoint2D {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) enum Joint2D {
+  Revolute(a~ : Int32, b~ : Int32, ax~ : Double, ay~ : Double, bx~ : Double, by~ : Double, min_angle~ : Double, max_angle~ : Double, has_limit~ : Bool, motor_speed~ : Double, max_torque~ : Double)
+  Prismatic(a~ : Int32, b~ : Int32, axis_x~ : Double, axis_y~ : Double, min_trans~ : Double, max_trans~ : Double, has_limit~ : Bool)
+  Weld(a~ : Int32, b~ : Int32, rest_rot~ : Double, hertz~ : Double, zeta~ : Double)
+  Rope(a~ : Int32, b~ : Int32, max_len~ : Double)
+}
+
+pub(all) struct UnionFind2 {
+  parent : Array[Int32]
+}
+pub fn UnionFind2::find(Self, Int32) -> Int32
+pub fn UnionFind2::new(Int32) -> Self
+pub fn UnionFind2::unite(Self, Int32, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
 pub(all) struct World2D {
   gx : Double
   gy : Double
   bodies : Array[Body2D]
   joints : Array[DistanceJoint2D]
+  joints_ext : Array[Joint2D]
+  mut config : @spec.SolverConfig
+  mut accum : Double
+  events : Array[@spec.ContactEvent]
+  sensors : Array[@spec.SensorEvent]
+  prev_pairs : Array[(Int32, Int32)]
 }
 pub fn World2D::add_body(Self, Body2D) -> Int32
 pub fn World2D::add_distance_joint(Self, Int32, Int32, Double, stiffness? : Double) -> Unit
+pub fn World2D::add_joint(Self, Joint2D) -> Unit
 pub fn World2D::integrate_parallel(Self, Double, schedule? : @par.ParSchedule, grain? : Int32) -> Unit
 pub fn World2D::kinetic_energy_det(Self, workers? : Int32) -> Double
-pub fn World2D::new(gx? : Double, gy? : Double) -> Self
+pub fn World2D::new(gx? : Double, gy? : Double, config? : @spec.SolverConfig) -> Self
+pub fn World2D::overlap_aabb(Self, @moonmath.Aabb2, filter? : @spec.QueryFilter) -> Array[Int32]
+pub fn World2D::raycast(Self, Double, Double, Double, Double, max_t? : Double, filter? : @spec.QueryFilter) -> @spec.RayHit2?
+pub fn World2D::restore(Self, WorldSnapshot2D) -> Unit
+pub fn World2D::snapshot(Self) -> WorldSnapshot2D
 pub fn World2D::state_hash(Self) -> UInt64
 pub fn World2D::step(Self, Double) -> Unit
+pub fn World2D::step_accumulated(Self, Double) -> Double
+pub fn World2D::step_with_hooks(Self, Double, filter? : &@spec.ContactFilter, modifier? : &@spec.ContactModify) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WorldSnapshot2D {
+  states : Array[(Double, Double, Double, Double, Double, Double, Bool, Double)]
+  accum : Double
+}
 
 // Type aliases
 

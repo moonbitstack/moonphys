@@ -90,83 +90,44 @@ pub fn step_xpbd_sim(
 }
 
 ///|
-fn aabb2_overlaps(a : @moonmath.Aabb2, b : @moonmath.Aabb2) -> Bool {
-  a.min.x <= b.max.x &&
-  a.max.x >= b.min.x &&
-  a.min.y <= b.max.y &&
-  a.max.y >= b.min.y
-}
-
-///|
-fn aabb3_overlaps(a : @moonmath.Aabb3, b : @moonmath.Aabb3) -> Bool {
-  a.min.x <= b.max.x &&
-  a.max.x >= b.min.x &&
-  a.min.y <= b.max.y &&
-  a.max.y >= b.min.y &&
-  a.min.z <= b.max.z &&
-  a.max.z >= b.min.z
-}
-
-///|
-/// Tile-grid 2D broad phase implementing `@spec.BroadPhase2`.
-///
-/// Produces the exact sorted pair set `(i, j)` with `i < j` for every
-/// overlapping pair of axis-aligned 2D bounding boxes.
-#derive(Eq, Debug)
-pub(all) struct WgpuBroadPhase2 {
-  cell_size : Double
-}
-
-///|
-/// Create a 2D tile-grid broad phase with the given spatial cell size.
-pub fn WgpuBroadPhase2::new(cell_size~ : Double = 2.0) -> WgpuBroadPhase2 {
-  let cs = if cell_size > 0.0 { cell_size } else { 2.0 }
-  { cell_size: cs, }
-}
-
-///|
-/// Find all overlapping 2D AABB pairs `(i, j)` with `i < j`.
-pub impl @spec.BroadPhase2 for WgpuBroadPhase2 with fn query_pairs(_self, boxes) {
-  let n = boxes.length()
-  let pairs : Array[(Int32, Int32)] = []
-  for i = 0; i < n; i = i + 1 {
-    for j = i + 1; j < n; j = j + 1 {
-      if aabb2_overlaps(boxes[i], boxes[j]) {
-        pairs.push((i, j))
+/// Greedy deterministic graph coloring of constraint index pairs `(a, b)`.
+/// Constraints sharing a particle never share the same color batch, allowing
+/// race-free parallel execution.
+pub fn color_constraints(
+  node_count : Int32,
+  pairs : Array[(Int32, Int32)],
+) -> Array[Array[Int32]] {
+  let batches : Array[Array[Int32]] = []
+  let used_by : Array[Array[Int32]] = []
+  for ci = 0; ci < pairs.length(); ci = ci + 1 {
+    let (a, b) = pairs[ci]
+    let mut placed = false
+    for bi = 0; bi < batches.length(); bi = bi + 1 {
+      let flags = used_by[bi]
+      if a >= 0 &&
+        a < node_count &&
+        b >= 0 &&
+        b < node_count &&
+        flags[a] == 0 &&
+        flags[b] == 0 {
+        flags[a] = 1
+        flags[b] = 1
+        batches[bi].push(ci)
+        placed = true
+        break
       }
     }
-  }
-  pairs
-}
-
-///|
-/// Tile-grid 3D broad phase implementing `@spec.BroadPhase3`.
-///
-/// Produces the exact sorted pair set `(i, j)` with `i < j` for every
-/// overlapping pair of axis-aligned 3D bounding boxes.
-#derive(Eq, Debug)
-pub(all) struct WgpuBroadPhase3 {
-  cell_size : Double
-}
-
-///|
-/// Create a 3D tile-grid broad phase with the given spatial cell size.
-pub fn WgpuBroadPhase3::new(cell_size~ : Double = 2.0) -> WgpuBroadPhase3 {
-  let cs = if cell_size > 0.0 { cell_size } else { 2.0 }
-  { cell_size: cs, }
-}
-
-///|
-/// Find all overlapping 3D AABB pairs `(i, j)` with `i < j`.
-pub impl @spec.BroadPhase3 for WgpuBroadPhase3 with fn query_pairs(_self, boxes) {
-  let n = boxes.length()
-  let pairs : Array[(Int32, Int32)] = []
-  for i = 0; i < n; i = i + 1 {
-    for j = i + 1; j < n; j = j + 1 {
-      if aabb3_overlaps(boxes[i], boxes[j]) {
-        pairs.push((i, j))
+    if !placed {
+      let flags = Array::make(node_count, 0)
+      if a >= 0 && a < node_count {
+        flags[a] = 1
       }
+      if b >= 0 && b < node_count {
+        flags[b] = 1
+      }
+      used_by.push(flags)
+      batches.push([ci])
     }
   }
-  pairs
+  batches
 }

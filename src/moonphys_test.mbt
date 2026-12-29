@@ -85,9 +85,10 @@ test "3d free-fall, bounce, gjk and raycast" {
   for _i = 0; _i < 60; _i = _i + 1 {
     w.step(1.0 / 60.0)
   }
-  // Free-fall 1s under g=-10 reaches vy=-10.0 and y=-0.083333 (before hitting floor at y=0.5)
+  // Ball starts at y=5.0 (r=0.5), hits static Box3 floor top (y=0.0) and bounces upward
   assert_true(w.bodies[ib].y < 5.0)
-  assert_true(w.bodies[ib].vy < -5.0)
+  assert_true(w.bodies[ib].y >= 0.45)
+  assert_true(w.bodies[ib].vy > 0.0)
 
   assert_true(
     @p3d.gjk_sphere_box(0.0, 0.0, 0.0, 1.0, 1.5, 0.0, 0.0, 1.0, 1.0, 1.0),

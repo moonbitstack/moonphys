@@ -1,6 +1,6 @@
 name = "moonbitstack/moonphys"
 
-version = "0.2.3"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -34,14 +34,14 @@ keywords = [
   "bullet",
 ]
 
-description = "MoonBit moonphys library."
+description = "Deterministic 2D/3D rigid-body physics engine with GJK/EPA, TGS/XPBD constraints, CCD, joints, queries, and opt-in WebGPU acceleration."
 
 source = "src"
 
 import {
-  "moonbitstack/moonmath@0.5.1",
-  "moonbitstack/moonstl@0.7.2",
-  "moonbitstack/moonsync@0.3.2",
+  "moonbitstack/moonmath@0.6.0",
+  "moonbitstack/moonstl@0.8.0",
+  "moonbitstack/moonsync@0.4.0",
   "moonbitstack/moontile@0.1.7",
   "moonbitstack/moonvec@0.2.7",
 }

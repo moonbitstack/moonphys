@@ -21,54 +21,56 @@ test "xpbd wgpu wgsl emission and symplectic parity" {
     Ok(res) => res
     Err(msg) => fail("step failed: \{msg}")
   }
-  // Body 0: v = 0 + (-10)*0.5 = -5.0, p = 10 + (-5)*0.5 = 7.5
   assert_eq(v1[0], -5.0)
   assert_eq(p1[0], 7.5)
-  // Body 1: v = 2 + (-10)*0.5 = -3.0, p = 5 + (-3)*0.5 = 3.5
   assert_eq(v1[1], -3.0)
   assert_eq(p1[1], 3.5)
-  // Body 2 (static, inv_mass == 0): stays fixed
   assert_eq(v1[2], 0.0)
   assert_eq(p1[2], 0.0)
 }
 
 ///|
-test "wgpu broadphase matches bvh broadphase in 2d and 3d" {
-  let boxes2 = [
-    @moonmath.Aabb2::new(
-      @moonmath.Vec2::new(0.0, 0.0),
-      @moonmath.Vec2::new(2.0, 2.0),
-    ),
-    @moonmath.Aabb2::new(
-      @moonmath.Vec2::new(1.5, 1.5),
-      @moonmath.Vec2::new(3.5, 3.5),
-    ),
-    @moonmath.Aabb2::new(
-      @moonmath.Vec2::new(10.0, 10.0),
-      @moonmath.Vec2::new(12.0, 12.0),
-    ),
-  ]
+test "wgpu spatial-hash broadphase matches bvh on small and large scenes" {
+  let boxes2 : Array[@moonmath.Aabb2] = []
+  let boxes3 : Array[@moonmath.Aabb3] = []
+  for i = 0; i < 40; i = i + 1 {
+    let x = Float::from_double((i % 8).to_double() * 0.8)
+    let y = Float::from_double((i / 8).to_double() * 0.8)
+    boxes2.push(
+      @moonmath.Aabb2::new(
+        @moonmath.Vec2::new(x, y),
+        @moonmath.Vec2::new(x + 1.0, y + 1.0),
+      ),
+    )
+    boxes3.push(
+      @moonmath.Aabb3::new(
+        @moonmath.Vec3::new(x, y, 0.0),
+        @moonmath.Vec3::new(x + 1.0, y + 1.0, 1.0),
+      ),
+    )
+  }
   let bvh2 : &@spec.BroadPhase2 = @spec.BvhBroadPhase2::new()
-  let gpu2 : &@spec.BroadPhase2 = @wgpu.WgpuBroadPhase2::new()
+  let gpu2 : &@spec.BroadPhase2 = @wgpu.WgpuBroadPhase2::new(cell_size=1.5)
   assert_eq(gpu2.query_pairs(boxes2), bvh2.query_pairs(boxes2))
-  assert_eq(gpu2.query_pairs(boxes2), [(0, 1)])
 
-  let boxes3 = [
-    @moonmath.Aabb3::new(
-      @moonmath.Vec3::new(0.0, 0.0, 0.0),
-      @moonmath.Vec3::new(1.0, 1.0, 1.0),
-    ),
-    @moonmath.Aabb3::new(
-      @moonmath.Vec3::new(0.5, 0.5, 0.5),
-      @moonmath.Vec3::new(2.0, 2.0, 2.0),
-    ),
-    @moonmath.Aabb3::new(
-      @moonmath.Vec3::new(5.0, 5.0, 5.0),
-      @moonmath.Vec3::new(6.0, 6.0, 6.0),
-    ),
-  ]
   let bvh3 : &@spec.BroadPhase3 = @spec.BvhBroadPhase3::new()
-  let gpu3 : &@spec.BroadPhase3 = @wgpu.WgpuBroadPhase3::new()
+  let gpu3 : &@spec.BroadPhase3 = @wgpu.WgpuBroadPhase3::new(cell_size=1.5)
   assert_eq(gpu3.query_pairs(boxes3), bvh3.query_pairs(boxes3))
-  assert_eq(gpu3.query_pairs(boxes3), [(0, 1)])
+}
+
+///|
+test "graph coloring isolates shared constraint vertices" {
+  let pairs = [(0, 1), (1, 2), (2, 3), (3, 0)]
+  let batches = @wgpu.color_constraints(4, pairs)
+  assert_eq(batches.length(), 2)
+  for batch in batches {
+    let seen = Array::make(4, false)
+    for idx in batch {
+      let (a, b) = pairs[idx]
+      assert_false(seen[a])
+      assert_false(seen[b])
+      seen[a] = true
+      seen[b] = true
+    }
+  }
 }

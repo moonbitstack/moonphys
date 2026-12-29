@@ -4,13 +4,27 @@ package "moonbitstack/moonphys/laws"
 // Values
 pub fn law_aabb_ordered(Int32, Int32) -> Bool
 
+pub fn law_accum_remainder_bound(Int32, Int32) -> Int32
+
 pub fn law_broadphase_overlap_sym(Int32, Int32, Int32, Int32) -> Bool
 
-pub fn law_momentum_conserved(Int32, Int32, Int32, Int32) -> Bool
+pub fn law_filter_mask_sym(Bool, Bool) -> Bool
+
+pub fn law_friction_cone_bound(Int32, Int32) -> Int32
+
+pub fn law_inv_mass_sum_nonneg(Int32, Int32) -> Int32
+
+pub fn law_momentum_conserved(Int32, Int32, Int32) -> Bool
+
+pub fn law_pair_canonical(Int32, Int32) -> Bool
 
 pub fn law_penetration_nonneg(Int32) -> Bool
 
-pub fn law_restitution_clamped(Int32) -> Bool
+pub fn law_restitution_clamped(Int32) -> Int32
+
+pub fn law_sleep_wake_closure(Bool, Bool) -> Bool
+
+pub fn law_xpbd_compliance_nonneg(Int32, Int32) -> Int32
 
 // Errors
 

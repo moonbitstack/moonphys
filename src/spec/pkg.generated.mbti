@@ -7,10 +7,34 @@ import {
 }
 
 // Values
+pub fn mass_props2(Shape2D, Double) -> MassProps2
+
+pub fn mass_props3(Shape3D, Double) -> MassProps3
+
+pub fn soft_constraint(Double, Double, Double) -> (Double, Double, Double)
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror PhysError {
+  InvalidMass(String)
+  InvalidShape(String)
+  InvalidStep(String)
+  LimitExceeded(String)
+}
 
 // Types and methods
+pub(all) struct AllowAllFilter {
+  unit_tag : Int32
+}
+pub fn AllowAllFilter::new() -> Self
+pub impl ContactFilter for AllowAllFilter
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BodyHandle {
+  index : Int32
+  gen : UInt32
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) enum BodyKind {
   Static
@@ -33,6 +57,14 @@ pub fn BvhBroadPhase3::new() -> Self
 pub impl BroadPhase3 for BvhBroadPhase3
 
 #derive(Eq, @debug.Debug)
+pub(all) struct CollisionFilter {
+  group : UInt32
+  mask : UInt32
+}
+pub fn CollisionFilter::all() -> Self
+pub fn CollisionFilter::allows(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug)
 pub(all) struct Contact2D {
   a : Int32
   b : Int32
@@ -52,22 +84,217 @@ pub(all) struct Contact3D {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) enum ContactEvent {
+  Started(Int32, Int32)
+  Ongoing(Int32, Int32)
+  Stopped(Int32, Int32)
+}
+
+pub(all) struct DynamicTree2 {
+  margin : Float
+  tight : Array[@moonmath.Aabb2]
+  fats : Array[@moonmath.Aabb2]
+  alive : Array[Bool]
+  mut dirty : Bool
+}
+pub fn DynamicTree2::insert(Self, @moonmath.Aabb2) -> Int32
+pub fn DynamicTree2::new(margin? : Float) -> Self
+pub fn DynamicTree2::pairs(Self) -> Array[(Int32, Int32)]
+pub fn DynamicTree2::query_aabb(Self, @moonmath.Aabb2) -> Array[Int32]
+pub fn DynamicTree2::remove(Self, Int32) -> Unit
+pub fn DynamicTree2::update(Self, Int32, @moonmath.Aabb2) -> Bool
+pub impl BroadPhase2 for DynamicTree2
+
+pub(all) struct DynamicTree3 {
+  margin : Float
+  tight : Array[@moonmath.Aabb3]
+  fats : Array[@moonmath.Aabb3]
+  alive : Array[Bool]
+  mut dirty : Bool
+}
+pub fn DynamicTree3::insert(Self, @moonmath.Aabb3) -> Int32
+pub fn DynamicTree3::new(margin? : Float) -> Self
+pub fn DynamicTree3::pairs(Self) -> Array[(Int32, Int32)]
+pub fn DynamicTree3::query_aabb(Self, @moonmath.Aabb3) -> Array[Int32]
+pub fn DynamicTree3::remove(Self, Int32) -> Unit
+pub fn DynamicTree3::update(Self, Int32, @moonmath.Aabb3) -> Bool
+pub impl BroadPhase3 for DynamicTree3
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FeatureId {
+  a_idx : Int32
+  b_idx : Int32
+  kind : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct JointHandle {
+  index : Int32
+  gen : UInt32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Manifold2 {
+  a : Int32
+  b : Int32
+  nx : Double
+  ny : Double
+  points : Array[ManifoldPoint2]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Manifold3 {
+  a : Int32
+  b : Int32
+  nx : Double
+  ny : Double
+  nz : Double
+  points : Array[ManifoldPoint3]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ManifoldPoint2 {
+  x : Double
+  y : Double
+  penetration : Double
+  mut normal_imp : Double
+  mut tangent_imp : Double
+  id : FeatureId
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ManifoldPoint3 {
+  x : Double
+  y : Double
+  z : Double
+  penetration : Double
+  mut normal_imp : Double
+  mut t1_imp : Double
+  mut t2_imp : Double
+  id : FeatureId
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MassProps2 {
+  mass : Double
+  inv_mass : Double
+  inertia : Double
+  inv_inertia : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MassProps3 {
+  mass : Double
+  inv_mass : Double
+  ix : Double
+  iy : Double
+  iz : Double
+  inv_ix : Double
+  inv_iy : Double
+  inv_iz : Double
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct Material {
   restitution : Double
   friction : Double
 }
 pub fn Material::default() -> Self
 
+pub(all) struct NoopContactModify {
+  unit_tag : Int32
+}
+pub fn NoopContactModify::new() -> Self
+pub impl ContactModify for NoopContactModify
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QueryFilter {
+  mask : UInt32
+  exclude : Int32
+  ignore_sensors : Bool
+}
+pub fn QueryFilter::all() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RayHit2 {
+  body : Int32
+  t : Double
+  x : Double
+  y : Double
+  nx : Double
+  ny : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RayHit3 {
+  body : Int32
+  t : Double
+  x : Double
+  y : Double
+  z : Double
+  nx : Double
+  ny : Double
+  nz : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SensorEvent {
+  Entered(Int32, Int32)
+  Exited(Int32, Int32)
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) enum Shape2D {
   Circle(Double)
   Box2(Double, Double)
+  Capsule2(Double, Double)
+  Segment2(Double, Double, Double, Double)
+  Poly2(Array[(Double, Double)])
 }
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Shape3D {
   Sphere(Double)
   Box3(Double, Double, Double)
+  Capsule3(Double, Double)
+  Segment3(Double, Double, Double, Double, Double, Double)
+  Hull3(Array[(Double, Double, Double)])
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SolverConfig {
+  dt : Double
+  substeps : Int32
+  vel_iters : Int32
+  hertz : Double
+  zeta : Double
+  speculative_margin : Double
+  sleep_lin : Double
+  sleep_ang : Double
+  sleep_time : Double
+  max_bodies : Int32
+  max_contacts : Int32
+  max_joints : Int32
+}
+pub fn SolverConfig::check_body_limit(Self, Int32) -> Unit raise PhysError
+pub fn SolverConfig::default() -> Self
+pub fn SolverConfig::resolve(preset? : Self, dt? : Double, substeps? : Int32, vel_iters? : Int32, hertz? : Double, zeta? : Double, speculative_margin? : Double, sleep_lin? : Double, sleep_ang? : Double, sleep_time? : Double, max_bodies? : Int32, max_contacts? : Int32, max_joints? : Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SweepHit2 {
+  body : Int32
+  toi : Double
+  nx : Double
+  ny : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SweepHit3 {
+  body : Int32
+  toi : Double
+  nx : Double
+  ny : Double
+  nz : Double
 }
 
 // Type aliases
@@ -79,4 +306,23 @@ pub(open) trait BroadPhase2 {
 
 pub(open) trait BroadPhase3 {
   fn query_pairs(Self, Array[@moonmath.Aabb3]) -> Array[(Int32, Int32)]
+}
+
+pub(open) trait ContactFilter {
+  fn allow_pair(Self, Int32, Int32) -> Bool
+}
+
+pub(open) trait ContactModify {
+  fn modify2(Self, Contact2D) -> Contact2D?
+  fn modify3(Self, Contact3D) -> Contact3D?
+}
+
+pub(open) trait Support2 {
+  fn support2(Self, Double, Double) -> (Double, Double)
+  fn aabb2(Self, Double, Double, Double) -> @moonmath.Aabb2
+}
+
+pub(open) trait Support3 {
+  fn support3(Self, Double, Double, Double) -> (Double, Double, Double)
+  fn aabb3(Self, Double, Double, Double, Double, Double, Double, Double) -> @moonmath.Aabb3
 }

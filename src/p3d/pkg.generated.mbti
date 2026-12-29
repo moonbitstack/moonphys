@@ -3,14 +3,27 @@ package "moonbitstack/moonphys/p3d"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonmath",
   "moonbitstack/moonphys/spec",
   "moonbitstack/moonsync/par",
 }
 
 // Values
+pub fn collide_3d(Int32, Int32, Body3D, Body3D) -> @spec.Contact3D?
+
+pub fn gjk3_intersect(Body3D, Body3D) -> Bool
+
 pub fn gjk_sphere_box(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Bool
 
 pub fn raycast_sphere(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Double?
+
+pub fn support3_body(Body3D, Double, Double, Double) -> (Double, Double, Double)
+
+pub fn tire_lateral_force(Double, Double, Double) -> Double
+
+pub fn toi_cast3(Body3D, Body3D, Double) -> Double?
+
+pub fn toi_sphere_sphere(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Double?
 
 // Errors
 
@@ -23,13 +36,80 @@ pub(all) struct Body3D {
   mut vx : Double
   mut vy : Double
   mut vz : Double
+  mut qx : Double
+  mut qy : Double
+  mut qz : Double
+  mut qw : Double
+  mut wx : Double
+  mut wy : Double
+  mut wz : Double
   inv_mass : Double
+  mut inv_ix : Double
+  mut inv_iy : Double
+  mut inv_iz : Double
+  mut lin_damping : Double
+  mut ang_damping : Double
+  mut gravity_scale : Double
+  mut filter : @spec.CollisionFilter
+  mut is_sensor : Bool
+  mut sleeping : Bool
+  mut sleep_time : Double
   shape : @spec.Shape3D
   material : @spec.Material
   kind : @spec.BodyKind
 }
 pub fn Body3D::dynamic(Double, Double, Double, Double, @spec.Shape3D, material? : @spec.Material) -> Self
+pub fn Body3D::kinematic(Double, Double, Double, @spec.Shape3D, material? : @spec.Material) -> Self
 pub fn Body3D::static_body(Double, Double, Double, @spec.Shape3D, material? : @spec.Material) -> Self
+pub fn Body3D::wake(Self) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Character3D {
+  body : Int32
+  max_slope_cos : Double
+  step_height : Double
+  mut grounded : Bool
+}
+pub fn Character3D::move_and_slide(Self, World3D, Double, Double, Double) -> Unit
+pub fn Character3D::new(Int32, max_slope_deg? : Double, step_height? : Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Joint3D {
+  Distance(a~ : Int32, b~ : Int32, rest_len~ : Double, stiffness~ : Double)
+  Spherical(a~ : Int32, b~ : Int32, ax~ : Double, ay~ : Double, az~ : Double, bx~ : Double, by~ : Double, bz~ : Double)
+  Weld(a~ : Int32, b~ : Int32, hertz~ : Double, zeta~ : Double)
+  Rope(a~ : Int32, b~ : Int32, max_len~ : Double)
+}
+
+pub(all) struct UnionFind3 {
+  parent : Array[Int32]
+}
+pub fn UnionFind3::find(Self, Int32) -> Int32
+pub fn UnionFind3::new(Int32) -> Self
+pub fn UnionFind3::unite(Self, Int32, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Vehicle3D {
+  chassis : Int32
+  wheels : Array[Wheel3D]
+  anti_roll : Double
+}
+pub fn Vehicle3D::add_wheel(Self, Double, Double, Double, rest_len? : Double, radius? : Double, stiffness? : Double, damping? : Double) -> Unit
+pub fn Vehicle3D::new(Int32, anti_roll? : Double) -> Self
+pub fn Vehicle3D::step(Self, World3D, Double) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Wheel3D {
+  local_x : Double
+  local_y : Double
+  local_z : Double
+  rest_len : Double
+  radius : Double
+  stiffness : Double
+  damping : Double
+  mut compression : Double
+  mut grounded : Bool
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct World3D {
@@ -37,12 +117,70 @@ pub(all) struct World3D {
   gy : Double
   gz : Double
   bodies : Array[Body3D]
+  joints : Array[Joint3D]
+  mut config : @spec.SolverConfig
+  mut accum : Double
+  events : Array[@spec.ContactEvent]
+  sensors : Array[@spec.SensorEvent]
+  prev_pairs : Array[(Int32, Int32)]
 }
 pub fn World3D::add_body(Self, Body3D) -> Int32
+pub fn World3D::add_joint(Self, Joint3D) -> Unit
 pub fn World3D::integrate_parallel(Self, Double, schedule? : @par.ParSchedule, grain? : Int32) -> Unit
 pub fn World3D::kinetic_energy_det(Self, workers? : Int32) -> Double
-pub fn World3D::new(gx? : Double, gy? : Double, gz? : Double) -> Self
+pub fn World3D::new(gx? : Double, gy? : Double, gz? : Double, config? : @spec.SolverConfig) -> Self
+pub fn World3D::overlap_aabb(Self, @moonmath.Aabb3, filter? : @spec.QueryFilter) -> Array[Int32]
+pub fn World3D::raycast(Self, Double, Double, Double, Double, Double, Double, max_t? : Double, filter? : @spec.QueryFilter) -> @spec.RayHit3?
+pub fn World3D::restore(Self, WorldSnapshot3D) -> Unit
+pub fn World3D::snapshot(Self) -> WorldSnapshot3D
+pub fn World3D::state_hash(Self) -> UInt64
 pub fn World3D::step(Self, Double) -> Unit
+pub fn World3D::step_accumulated(Self, Double) -> Double
+pub fn World3D::step_with_hooks(Self, Double, filter? : &@spec.ContactFilter, modifier? : &@spec.ContactModify) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WorldSnapshot3D {
+  states : Array[(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Bool, Double)]
+  accum : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct XpbdDistance {
+  a : Int32
+  b : Int32
+  rest_len : Double
+  compliance : Double
+  mut lambda : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct XpbdParticle {
+  mut x : Double
+  mut y : Double
+  mut z : Double
+  mut px : Double
+  mut py : Double
+  mut pz : Double
+  mut vx : Double
+  mut vy : Double
+  mut vz : Double
+  inv_mass : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct XpbdWorld {
+  gx : Double
+  gy : Double
+  gz : Double
+  particles : Array[XpbdParticle]
+  constraints : Array[XpbdDistance]
+}
+pub fn XpbdWorld::add_distance(Self, Int32, Int32, Double, compliance? : Double) -> Unit
+pub fn XpbdWorld::add_particle(Self, Double, Double, Double, Double) -> Int32
+pub fn XpbdWorld::cloth(Int32, Int32, Double, compliance? : Double) -> Self
+pub fn XpbdWorld::new(gx? : Double, gy? : Double, gz? : Double) -> Self
+pub fn XpbdWorld::rope(Int32, Double, compliance? : Double) -> Self
+pub fn XpbdWorld::step(Self, Double, substeps? : Int32) -> Unit
 
 // Type aliases
 
