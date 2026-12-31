@@ -1,6 +1,6 @@
 name = "moonbitstack/moonphys"
 
-version = "0.3.0"
+version = "0.4.0"
 
 readme = "README.md"
 
@@ -39,9 +39,9 @@ description = "Deterministic 2D/3D rigid-body physics engine with GJK/EPA, TGS/X
 source = "src"
 
 import {
-  "moonbitstack/moonmath@0.6.0",
-  "moonbitstack/moonstl@0.8.0",
-  "moonbitstack/moonsync@0.4.0",
-  "moonbitstack/moontile@0.1.7",
-  "moonbitstack/moonvec@0.2.7",
+  "moonbitstack/moonmath@0.6.2",
+  "moonbitstack/moonstl@0.8.1",
+  "moonbitstack/moonsync@0.4.1",
+  "moonbitstack/moontile@0.3.0",
+  "moonbitstack/moonvec@0.4.0",
 }
